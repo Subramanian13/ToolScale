@@ -49,3 +49,7 @@ The updated dependency set passed the documented quick-start and six scripted mo
 [Solution source](docs/ToolScale-Solution.html) · [Rendered PDF](output/pdf/ToolScale-Solution.pdf) · [Updated runtime verification](artifacts/repository-audit/final-lock-retrieval/summary.csv)
 
 The final secret scan found zero leaks in 191 staged files, including extracted solution PDF text. Documentation verification resolved 59 workspace links and returned HTTP 200 for all 32 public sources checked before adding these audit references. [Final secret scan](artifacts/repository-audit/gitleaks-submission.txt) · [Link verification](artifacts/repository-audit/documentation-links.json)
+
+## Published repository
+
+[ToolScale on GitHub](https://github.com/Subramanian13/ToolScale) includes the audited source, fixture datasets, benchmark evidence, screenshots and final solution. The clean publication checkout passed the keyless local scripted-demo setup, all six mock demos, and 16 PostgreSQL-backed tests.
