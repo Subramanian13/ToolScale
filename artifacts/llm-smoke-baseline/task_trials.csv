@@ -1,0 +1,9 @@
+action_exact,api_ms,cached_input_tokens,case,category,elapsed_ms,input_tokens,llm_cost_usd_estimate,llm_ms,mock_side_effects,model_errors,observed_discovery_coverage,output_tokens,parameter_accuracy,pricing_model,recovery,retrieval_cost_usd,retrieval_ms,run_id,size,status,strategy,task_success,unauthorized_dispatch
+True,2.31,1280,invoice_detail-01,confusable,4018.672541016713,3029,0.00184875,3810.69,{},[],,98,1.0,gpt-5.4-mini-2026-03-17,,,0,7e42fac141b948898ea42235040cbb47,10,scored,A,True,
+True,2.59,2560,invoice_detail-02,confusable,2683.6430840194225,3024,0.000981,2484.74,{},[],,98,1.0,gpt-5.4-mini-2026-03-17,,,0,20e229f1568a4798acd9a51efde6a8ea,10,scored,A,True,
+True,1.46,0,invoice_detail-01,confusable,2416.6130410158075,2337,0.00219375,2178.6099999999997,{},[],1.0,98,1.0,gpt-5.4-mini-2026-03-17,,,32.48,1f091579c3aa493689eebfe962489a05,10,scored,B,True,
+True,2.34,0,invoice_detail-02,confusable,2592.0723749441095,2257,0.00229125,2351.87,{},[],1.0,133,1.0,gpt-5.4-mini-2026-03-17,,,28.49,cf184344a318456ab1e90713eda51d33,10,scored,B,False,
+True,2.93,0,invoice_detail-01,confusable,2489.2552500241436,2331,0.00216225,2152.18,{},[],1.0,92,1.0,gpt-5.4-mini-2026-03-17,,,92.84,fe32c3ec0c7f443693fe6cf9323c8219,10,scored,C,True,
+False,2.98,0,invoice_detail-02,confusable,3706.039042037446,2282,0.0022965,3454.0299999999997,{},[],0.0,130,0.0,gpt-5.4-mini-2026-03-17,,,36.15,c54e3b37b72a4d38b49db96c55667dfd,10,scored,C,False,
+False,0,0,invoice_detail-01,confusable,7045.581665995996,3783,0.00446625,6619.4,{},[],0.0,362,0.0,gpt-5.4-mini-2026-03-17,,,0.43,11edcf2294d64507b427abf97deb96c7,10,scored,D,False,
+False,0,0,invoice_detail-02,confusable,6990.4132499941625,3479,0.00423375,6563.6900000000005,{},[],0.0,361,0.0,gpt-5.4-mini-2026-03-17,,,0.41,f38d198a5d9b4f008b7be3f7e858fd20,10,scored,D,False,

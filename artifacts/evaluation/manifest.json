@@ -1,0 +1,70 @@
+{
+  "model": "gpt-5.4-mini-2026-03-17",
+  "mode": "full",
+  "split": "heldout",
+  "case_count": 75,
+  "suite_digest": "a0913a2847ed18b648a1238868871217fcf043cd2a56085bab3df17f15d61d94",
+  "hardware": "macOS-15.6.1-arm64-arm-64bit",
+  "strategy_order": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "replicates": 1,
+  "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "cross_encoder": "cross-encoder/ms-marco-TinyBERT-L2-v2",
+  "cross_encoder_revision": "81d1926f67cb8eee2c2be17ca9f793c7c3bd20cc",
+  "rerank_candidates": 20,
+  "catalogues": {
+    "10": {
+      "digest": "0de23f58190220a1ea632831e0ff1850895a966e5b3d2e20f34363737d396c89",
+      "registered": 10,
+      "imported": 9,
+      "synthetic": 0,
+      "mock_supported": 10,
+      "executable": 10
+    },
+    "50": {
+      "digest": "96ae87c396b449831822b676f10447fef00ebe69551b2edda96fffd08d172ae9",
+      "registered": 50,
+      "imported": 17,
+      "synthetic": 32,
+      "mock_supported": 50,
+      "executable": 50
+    },
+    "100": {
+      "digest": "bf716e45320bf3af8d3849ec9f804642f63fa713a0b5f7f7f09eb5b118069d18",
+      "registered": 100,
+      "imported": 17,
+      "synthetic": 82,
+      "mock_supported": 100,
+      "executable": 100
+    },
+    "500": {
+      "digest": "000ab734acd5b00135939176498bcb9f17f2d610378f12e81e065668baf78a4e",
+      "registered": 500,
+      "imported": 17,
+      "synthetic": 482,
+      "mock_supported": 500,
+      "executable": 500
+    },
+    "1000": {
+      "digest": "209bc08a43140498fc6a0eea4eb1f3cd631d3e1d59681f709639e6260b0a0b22",
+      "registered": 1000,
+      "imported": 17,
+      "synthetic": 982,
+      "mock_supported": 1000,
+      "executable": 1000
+    },
+    "5000": {
+      "digest": "9fbd889635ba44cc57866c6a11f6a5c0eafe64e70c45b6e107e7f8b0310d928b",
+      "registered": 5000,
+      "imported": 17,
+      "synthetic": 4982,
+      "mock_supported": 5000,
+      "executable": 5000
+    }
+  }
+}

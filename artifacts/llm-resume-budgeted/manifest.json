@@ -1,0 +1,79 @@
+{
+  "model": "gpt-5.4-mini-2026-03-17",
+  "mode": "full",
+  "split": "heldout",
+  "case_count": 75,
+  "suite_digest": "a0913a2847ed18b648a1238868871217fcf043cd2a56085bab3df17f15d61d94",
+  "hardware": "macOS-15.6.1-arm64-arm-64bit",
+  "strategy_order": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "replicates": 1,
+  "concurrency": 16,
+  "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "cross_encoder": "cross-encoder/ms-marco-TinyBERT-L2-v2",
+  "cross_encoder_revision": "81d1926f67cb8eee2c2be17ca9f793c7c3bd20cc",
+  "rerank_candidates": 20,
+  "catalogues": {
+    "10": {
+      "digest": "1cf8dcaa7429875e40896dca25a1a13a2b04086c668e661348666f9519d838d0",
+      "registered": 10,
+      "imported": 9,
+      "synthetic": 0,
+      "mock_supported": 10,
+      "executable": 10
+    },
+    "50": {
+      "digest": "c5b71314730c41e0ab77cc34c476bedd25dd8d6cd5580a8b0ca8bdb3fccd2a2c",
+      "registered": 50,
+      "imported": 17,
+      "synthetic": 32,
+      "mock_supported": 50,
+      "executable": 50
+    },
+    "100": {
+      "digest": "9c71ecdf1dc2544ced09481cb47e623b658c88fd6d2038cb425483c0c7728f5c",
+      "registered": 100,
+      "imported": 17,
+      "synthetic": 82,
+      "mock_supported": 100,
+      "executable": 100
+    },
+    "500": {
+      "digest": "64d9e127040309dc36a9b8feddbf161280f8c549babaeec5d61d74f5062097a1",
+      "registered": 500,
+      "imported": 17,
+      "synthetic": 482,
+      "mock_supported": 500,
+      "executable": 500
+    },
+    "1000": {
+      "digest": "c49a692c8ae78c09092c3c543459b0475ce82f643006ab826613e38a20c55dde",
+      "registered": 1000,
+      "imported": 17,
+      "synthetic": 982,
+      "mock_supported": 1000,
+      "executable": 1000
+    },
+    "5000": {
+      "digest": "97c27e7f63aac928c5f5671a7d77626235acc6b6513c0241987dffa928dc8f48",
+      "registered": 5000,
+      "imported": 17,
+      "synthetic": 4982,
+      "mock_supported": 5000,
+      "executable": 5000
+    }
+  },
+  "first_pass": "artifacts/llm-benchmark",
+  "paced_recovery": "artifacts/llm-recovery",
+  "paced_tpm": 1750000,
+  "total_reported_usage_cost_estimate_usd": 6.2875176,
+  "resume_source": "artifacts/llm-benchmark-final",
+  "budget_cap_usd": 3.45,
+  "pace_tpm": 1750000,
+  "max_output_tokens": 1600
+}

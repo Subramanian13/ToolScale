@@ -1,0 +1,46 @@
+{
+  "mode": "scripted-demo",
+  "results": [
+    {
+      "prompt": "Create and send a USD 50 consulting invoice to buyer@example.test.",
+      "status": "completed",
+      "confirmed_operations": [
+        "Create draft invoice",
+        "Send invoice"
+      ],
+      "message": "{\"id\": \"INV-1\", \"status\": \"SENT\"}"
+    },
+    {
+      "prompt": "Send invoice INV-DEMO.",
+      "status": "completed",
+      "confirmed_operations": [
+        "Send invoice"
+      ],
+      "message": "{\"id\": \"INV-DEMO\", \"status\": \"SENT\"}"
+    },
+    {
+      "prompt": "Is there an open dispute from user_123?",
+      "status": "completed",
+      "confirmed_operations": [],
+      "message": "Open dispute: PP-D-DEMO"
+    },
+    {
+      "prompt": "Show gross completed sales for November 2026 UTC, by currency.",
+      "status": "completed",
+      "confirmed_operations": [],
+      "message": "November gross completed sales in UTC: EUR 20.00, USD 75.00"
+    },
+    {
+      "prompt": "When is a customer notified about an invoice?",
+      "status": "completed",
+      "confirmed_operations": [],
+      "message": "The customer is notified when the draft invoice is sent."
+    },
+    {
+      "prompt": "Show my PayPal balance.",
+      "status": "completed",
+      "confirmed_operations": [],
+      "message": "{\"balances\": [{\"currency\": \"USD\", \"available_balance\": {\"value\": \"500.00\", \"currency_code\": \"USD\"}}]}"
+    }
+  ]
+}

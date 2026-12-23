@@ -1,0 +1,69 @@
+[
+  {
+    "case": "fresh-01",
+    "prompt": "Finance needs the USD merchant wallet's spendable amount on the opening dashboard.",
+    "expected": {
+      "List all balances": 88
+    },
+    "top6": [
+      "Refund merchant balance for merchant billing via storefront",
+      "Refund merchant balance for merchant billing via retail console",
+      "Refund merchant balance for expense management via storefront",
+      "Refund merchant balance for platform reconciliation via storefront",
+      "Refund merchant balance for partner fees via storefront",
+      "Refund merchant balance for subscription collections via storefront"
+    ],
+    "adaptive_count": 10
+  },
+  {
+    "case": "fresh-23",
+    "prompt": "Check the merchant wallet funds and then inspect a particular saved billing invoice.",
+    "expected": {
+      "List all balances": 9,
+      "Show invoice details": 1
+    },
+    "top6": [
+      "Show invoice details",
+      "Review invoice for merchant billing via storefront",
+      "List invoice for merchant billing via storefront",
+      "Show invoice for merchant billing via internal operations",
+      "List invoices",
+      "Show invoice for merchant billing via test ledger"
+    ],
+    "adaptive_count": 10
+  },
+  {
+    "case": "fresh-25",
+    "prompt": "Browse buyer claims first and then inspect one named dispute case in detail.",
+    "expected": {
+      "List disputes": 20,
+      "Show dispute details": 1
+    },
+    "top6": [
+      "Show dispute details",
+      "Show buyer dispute for shipping claims via storefront",
+      "Show invoice details",
+      "Show buyer dispute for shipping claims via internal operations",
+      "Show order details",
+      "Show buyer dispute for shipping claims via partner portal"
+    ],
+    "adaptive_count": 10
+  },
+  {
+    "case": "fresh-26",
+    "prompt": "Find the dated transaction ledger and then get the current balance separately.",
+    "expected": {
+      "List transactions": 2,
+      "List all balances": 73
+    },
+    "top6": [
+      "List disputes",
+      "List transactions",
+      "Show merchant balance for subscription collections via test ledger",
+      "Show merchant balance for merchant billing via test ledger",
+      "Show merchant balance for customer support via test ledger",
+      "Show merchant balance for shipping claims via test ledger"
+    ],
+    "adaptive_count": 10
+  }
+]

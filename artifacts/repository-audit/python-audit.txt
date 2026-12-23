@@ -1,0 +1,182 @@
+warning: `uv audit` is experimental and may change without warning. Pass `--preview-features audit` to disable this warning.
+Resolved 87 packages in 9ms
+Found 28 known vulnerabilities and no adverse project statuses in 86 packages
+
+Vulnerabilities:
+
+pillow 13.0.0 has 1 known vulnerability:
+
+- GHSA-rr9w-vmjp-9cg9: Pillow: ImageMath integer division and modulo can trigger a hardware exception
+
+  No fix versions available
+
+  Advisory information: https://nvd.nist.gov/vuln/detail/CVE-2026-137940
+
+sentence-transformers 5.1.1 has 2 known vulnerabilities:
+
+- GHSA-jhr6-gm9c-rqjv: sentence-transformers local model loading bypasses trust_remote_code and executes custom Python
+
+  Fixed in: 5.6.0
+
+  Advisory information: https://nvd.nist.gov/vuln/detail/CVE-2026-68770
+
+- PYSEC-2026-4164: sentence-transformers local model loading bypasses trust_remote_code and executes custom Python
+
+  Fixed in: 5.6.0
+
+  Advisory information: https://nvd.nist.gov/vuln/detail/CVE-2026-68770
+
+torch 2.8.0 has 9 known vulnerabilities:
+
+- GHSA-63cw-57p8-fm3p: PyTorch Vulnerable to Remote Code Execution via Untrusted Checkpoint Files
+
+  Fixed in: 2.10.0
+
+  Advisory information: https://nvd.nist.gov/vuln/detail/CVE-2026-24747
+
+- GHSA-qfhq-4f3w-5fph: PyTorch is vulnerable to memory corruption through its torch.lstm_cell function
+
+  Fixed in: 2.10.0
+
+  Advisory information: https://nvd.nist.gov/vuln/detail/CVE-2025-3001
+
+- GHSA-rrmf-rvhw-rf47: PyTorch is vulnerable to memory corruption through its torch.jit.script function
+
+  Fixed in: 2.13.0
+
+  Advisory information: https://nvd.nist.gov/vuln/detail/CVE-2025-3000
+
+- GHSA-vgrw-7cvw-pwgx: PyTorch is vulnerable to memory corruption through its unpack_sequence function
+
+  Fixed in: 2.9.1
+
+  Advisory information: https://nvd.nist.gov/vuln/detail/CVE-2025-2999
+
+- PYSEC-2025-203: No summary provided
+
+  Fixed in: 2.9.0
+
+  Advisory information: https://gist.github.com/shaoyuyoung/0e7d2a586297ae9c8ed14d8706749efc
+
+- PYSEC-2025-204: No summary provided
+
+  Fixed in: 2.9.0
+
+  Advisory information: https://gist.github.com/shaoyuyoung/0e7d2a586297ae9c8ed14d8706749efc
+
+- PYSEC-2025-206: No summary provided
+
+  Fixed in: 2.9.0
+
+  Advisory information: https://gist.github.com/shaoyuyoung/0e7d2a586297ae9c8ed14d8706749efc
+
+- PYSEC-2026-139: No summary provided
+
+  No fix versions available
+
+  Advisory information: https://vuldb.com/?id.352326
+
+- PYSEC-2026-2286: No summary provided
+
+  Fixed in: 2.10.0
+
+  Advisory information: https://access.redhat.com/errata/RHSA-2026:24977
+
+transformers 4.56.2 has 16 known vulnerabilities:
+
+- GHSA-29pf-2h5f-8g72: HuggingFace transformers vulnerable to remote code execution
+
+  Fixed in: 5.3.0
+
+  Advisory information: https://nvd.nist.gov/vuln/detail/CVE-2026-4372
+
+- GHSA-69w3-r845-3855: HuggingFace Transformers allows for arbitrary code execution in the `Trainer` class
+
+  Fixed in: 5.0.0rc3
+
+  Advisory information: https://nvd.nist.gov/vuln/detail/CVE-2026-1839
+
+- GHSA-fgcw-684q-jj6r: huggingface/transformers: Arbitrary Code Execution During Model Initialization in the LightGlue Model Loading Path
+
+  Fixed in: 5.5.0
+
+  Advisory information: https://nvd.nist.gov/vuln/detail/CVE-2026-5241
+
+- GHSA-p9cj-vqc4-6qf6: Transformers: serve model-pin bypass allows arbitrary model loading and conditional code execution
+
+  Fixed in: 5.25.0
+
+  Advisory information: https://nvd.nist.gov/vuln/detail/CVE-2026-145808
+
+- GHSA-x9r9-c232-4q39: Hugging Face Transformers downloads custom generation code before trust consent
+
+  No fix versions available
+
+  Advisory information: https://nvd.nist.gov/vuln/detail/CVE-2026-80047
+
+- GHSA-xrqw-3rrv-vx5w: Transformers save_pretrained path traversal allows arbitrary file writes through chat template names
+
+  Fixed in: 5.10.0
+
+  Advisory information: https://nvd.nist.gov/vuln/detail/CVE-2026-9856
+
+- PYSEC-2025-214: No summary provided
+
+  No fix versions available
+
+  Advisory information: https://www.zerodayinitiative.com/advisories/ZDI-25-1147/
+
+- PYSEC-2025-215: No summary provided
+
+  No fix versions available
+
+  Advisory information: https://www.zerodayinitiative.com/advisories/ZDI-25-1148/
+
+- PYSEC-2025-216: No summary provided
+
+  No fix versions available
+
+  Advisory information: https://www.zerodayinitiative.com/advisories/ZDI-25-1146/
+
+- PYSEC-2025-217: No summary provided
+
+  No fix versions available
+
+  Advisory information: https://www.zerodayinitiative.com/advisories/ZDI-25-1144/
+
+- PYSEC-2025-218: No summary provided
+
+  No fix versions available
+
+  Advisory information: https://www.zerodayinitiative.com/advisories/ZDI-25-1145/
+
+- PYSEC-2026-2288: No summary provided
+
+  Fixed in: 5.0.0
+
+  Advisory information: https://github.com/advisories/GHSA-69w3-r845-3855
+
+- PYSEC-2026-2289: No summary provided
+
+  Fixed in: 5.3.0
+
+  Advisory information: https://github.com/advisories/GHSA-29pf-2h5f-8g72
+
+- PYSEC-2026-2290: No summary provided
+
+  No fix versions available
+
+  Advisory information: https://access.redhat.com/errata/RHSA-2026:34456
+
+- PYSEC-2026-3929: Transformers save_pretrained path traversal allows arbitrary file writes through chat template names
+
+  Fixed in: 5.10.0
+
+  Advisory information: https://nvd.nist.gov/vuln/detail/CVE-2026-9856
+
+- PYSEC-2026-4174: Hugging Face Transformers downloads custom generation code before trust consent
+
+  No fix versions available
+
+  Advisory information: https://nvd.nist.gov/vuln/detail/CVE-2026-80047
+

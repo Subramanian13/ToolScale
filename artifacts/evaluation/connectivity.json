@@ -1,0 +1,7 @@
+{
+  "model": "gpt-5.4-mini-2026-03-17",
+  "request": "GET /v1/models/gpt-5.4-mini-2026-03-17",
+  "authenticated": false,
+  "observed_http_status": 401,
+  "conclusion": "The endpoint was reachable. Authenticated model availability and per-catalogue tool limits remain unverified."
+}

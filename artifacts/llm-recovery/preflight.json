@@ -1,0 +1,18 @@
+[
+  {
+    "size": 500,
+    "submitted_definitions": 502,
+    "schema_bytes": 318331,
+    "status": "supported",
+    "response_status": "completed",
+    "input_tokens": 47138
+  },
+  {
+    "size": 1000,
+    "submitted_definitions": 1002,
+    "schema_bytes": 634343,
+    "status": "supported",
+    "response_status": "completed",
+    "input_tokens": 93550
+  }
+]

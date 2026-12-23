@@ -1,0 +1,50 @@
+[
+  {
+    "size": 10,
+    "submitted_definitions": 12,
+    "schema_bytes": 6924,
+    "status": "supported",
+    "response_status": "completed",
+    "input_tokens": 1226
+  },
+  {
+    "size": 50,
+    "submitted_definitions": 52,
+    "schema_bytes": 31596,
+    "status": "supported",
+    "response_status": "completed",
+    "input_tokens": 4908
+  },
+  {
+    "size": 100,
+    "submitted_definitions": 102,
+    "schema_bytes": 63581,
+    "status": "supported",
+    "response_status": "completed",
+    "input_tokens": 9583
+  },
+  {
+    "size": 500,
+    "submitted_definitions": 502,
+    "schema_bytes": 317827,
+    "status": "supported",
+    "response_status": "completed",
+    "input_tokens": 47025
+  },
+  {
+    "size": 1000,
+    "submitted_definitions": 1002,
+    "schema_bytes": 633839,
+    "status": "supported",
+    "response_status": "completed",
+    "input_tokens": 93437
+  },
+  {
+    "size": 5000,
+    "submitted_definitions": 5002,
+    "schema_bytes": 3193392,
+    "status": "unsupported",
+    "reason": "BadRequestError:context_length_exceeded",
+    "http_status": 400
+  }
+]

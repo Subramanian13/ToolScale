@@ -1,0 +1,16 @@
+{
+  "selection_basis": "development and development chains only",
+  "fresh_suite_digest": "49f65ad7ac7af0d389eeaeb15735b1bdb8e6ee3ca499f0c57941bcf582b00d2d",
+  "ranking_source_sha256": "ef866a78cf1bf68959ef377cf61c2c3c38c1b2ad79d5ec37a5c8b28fb4bbc2c6",
+  "profile": {
+    "enriched": true,
+    "reformulate": true,
+    "decompose": true,
+    "metadata": true,
+    "candidates": 60,
+    "rerank": 20,
+    "rerank_weight": 0.06,
+    "adaptive": true
+  },
+  "reason": "Weight 0.06 improved dev Recall@6 to 90% at both 1000 and 5000, versus 87.5% and 85% with weight 0.25. Keep candidate breadth and soft hints for bounded discovery. Retain 6 schemas in fixed arms and up to 10 in D."
+}

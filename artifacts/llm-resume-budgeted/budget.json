@@ -1,0 +1,10 @@
+{
+  "attempts": 179,
+  "statuses": {
+    "scored": 179
+  },
+  "incremental_cost_usd": 2.0062236,
+  "uncertain_reservation_usd": 0.0,
+  "model_requests": 451,
+  "blocked": null
+}

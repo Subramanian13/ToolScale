@@ -1,0 +1,133 @@
+import asyncio
+from collections import Counter
+import json
+import os
+from pathlib import Path
+
+import tiktoken
+from openai import AsyncOpenAI
+
+from evaluation.catalogues import for_size, mount_synthetic
+from evaluation.cases import suite
+from evaluation.run import CACHED_PRICE, INPUT_PRICE, OUTPUT_PRICE, PacedModel, export, trial
+from toolscale.agent import Final, INSTRUCTIONS, OpenAIModel, Turn
+from toolscale.registry import digest
+from toolscale.runtime import create_runtime
+
+FIRST = Path("artifacts/llm-benchmark-final")
+OUT = Path("artifacts/llm-resume-budgeted")
+CAP = 3.45
+
+
+def load(directory, name):
+    return json.loads((directory/f"{name}.json").read_text())
+
+
+def cost(usage):
+    cached=(usage.get("input_tokens_details") or {}).get("cached_tokens",0)
+    return ((usage.get("input_tokens",0)-cached)*INPUT_PRICE+cached*CACHED_PRICE
+            +usage.get("output_tokens",0)*OUTPUT_PRICE)/1e6
+
+
+class Budget:
+    def __init__(self, model):
+        self.model=model
+        self.encoding=tiktoken.get_encoding("o200k_base")
+        self.pending=0.0
+        self.spend=cost(load(Path("artifacts/llm-resume-check"),"availability").get("usage",{}))
+        self.uncertain=0.0
+        self.blocked=None
+        self.guard=asyncio.Condition()
+        self.count=0
+        self.schema_cache={}
+
+    async def turn(self, items, tools, max_output=1600):
+        key=tuple(tool["name"] for tool in tools)
+        if key not in self.schema_cache:
+            definitions=json.dumps(tools,separators=(",",":"),ensure_ascii=False)
+            self.schema_cache[key]=len(self.encoding.encode_ordinary(definitions))
+        other=json.dumps([INSTRUCTIONS,Final.model_json_schema(),items],ensure_ascii=False)
+        input_bound=int((self.schema_cache[key]+len(self.encoding.encode_ordinary(other)))*1.20)+2048
+        reservation=(input_bound*INPUT_PRICE+max_output*OUTPUT_PRICE)/1e6
+        async with self.guard:
+            while not self.blocked and self.spend+self.uncertain+self.pending+reservation>CAP:
+                if self.pending<1e-9:
+                    self.blocked="provider_budget"
+                    break
+                await self.guard.wait()
+            if self.blocked:
+                return Turn([],incomplete=self.blocked)
+            self.pending+=reservation
+        try:
+            result=await self.model.turn(items,tools,max_output)
+        except Exception:
+            async with self.guard:
+                self.pending-=reservation
+                self.uncertain+=reservation
+                self.guard.notify_all()
+            raise
+        async with self.guard:
+            self.pending-=reservation
+            self.spend+=cost(result.usage or {})
+            self.count+=1
+            with (OUT/"request_usage.jsonl").open("a") as audit:
+                audit.write(json.dumps({"usage":result.usage,"incomplete":result.incomplete,
+                                        "cumulative_cost_usd":self.spend})+"\n")
+            if result.incomplete=="provider_quota":
+                self.blocked="provider_quota"
+            elif result.incomplete=="provider_connection" or (
+                result.incomplete and result.incomplete.startswith("provider_5")
+            ):
+                self.uncertain+=reservation
+            self.guard.notify_all()
+        return result
+
+
+async def main():
+    manifest=load(FIRST,"manifest")
+    original=load(FIRST,"task_trials")
+    preflight=load(FIRST,"preflight")
+    cases=[case for case in suite() if case.split==manifest["split"]]
+    assert manifest["suite_digest"]==digest([vars(case) for case in cases])
+    cases_by_id={case.id:case for case in cases}
+    missing=[row for row in original if row["status"]=="model_error"]
+    assert len(missing)==179
+    model=os.environ["TOOLSCALE_MODEL"]
+    assert manifest["model"]==model
+    client=AsyncOpenAI(timeout=45,max_retries=0)
+    budget=Budget(OpenAIModel(model,client))
+    pace=PacedModel(budget,{row["size"]:row for row in preflight},1750000,FIRST)
+    runtime=create_runtime(mode="openai",model=pace)
+    runtime.discovery.models.rank("retrieve invoice", ["read invoice details"])
+    mount_synthetic(runtime.mock)
+    runtime.mock.record_requests=True
+    export(OUT,"manifest",{**manifest,"resume_source":str(FIRST),"budget_cap_usd":CAP,
+                           "pace_tpm":1750000,"max_output_tokens":1600})
+    export(OUT,"preflight",preflight)
+    rows=[]
+    for size,width in [(5000,8),(500,4),(1000,3)]:
+        group=[row for row in missing if row["size"]==size]
+        tools=for_size(size)
+        signature=digest([tool.version for tool in tools])
+        assert signature==manifest["catalogues"][str(size)]["digest"]
+        namespace=f"eval-{size}-{signature[:10]}"
+        runtime.store.publish(namespace,tools,replace=True)
+        runtime.discovery.index(tools)
+        for start in range(0,len(group),width):
+            batch=group[start:start+width]
+            rows.extend(await asyncio.gather(*(trial(runtime,model,cases_by_id[row["case"]],namespace,tools,
+                                                     row["strategy"],size) for row in batch)))
+            export(OUT,"retry_trials",rows)
+            report={"attempts":len(rows),"statuses":dict(Counter(row["status"] for row in rows)),
+                    "incremental_cost_usd":round(budget.spend,9),"uncertain_reservation_usd":budget.uncertain,
+                    "model_requests":budget.count,"blocked":budget.blocked}
+            export(OUT,"budget",report)
+            print(size,report,flush=True)
+            if budget.blocked:
+                break
+        if budget.blocked:
+            break
+    await client.close()
+
+
+asyncio.run(main())

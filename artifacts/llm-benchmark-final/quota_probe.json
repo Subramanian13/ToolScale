@@ -1,0 +1,7 @@
+{
+  "model": "gpt-5.4-mini-2026-03-17",
+  "probe": "Minimal authenticated Responses request",
+  "http_status": 429,
+  "code": "project_spend_limit_exceeded",
+  "type": "insufficient_quota"
+}

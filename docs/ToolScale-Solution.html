@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="author" content="Subramanian Ramanathan"><title>ToolScale | Datazoic solution</title>
+<style>
+@page { size: A4; margin: 15mm 17mm; }
+* { box-sizing: border-box; }
+body { margin:0; font: 10.3pt/1.36 "Arial", sans-serif; color:#1e3042; }
+.page { break-after:page; position:relative; min-height:257mm; padding-bottom:10mm; }
+.page:last-child { break-after:auto; }
+.kicker { color:#06736d; font-size:9pt; font-weight:bold; letter-spacing:1.4px; text-transform:uppercase; margin:0 0 8mm; }
+h1 { font-size:43pt; line-height:1.04; letter-spacing:-2px; margin:0 0 4mm; color:#102d42; }
+h2 { font-size:25pt; line-height:1.08; margin:0 0 6mm; color:#102d42; }
+h3 { font-size:13pt; line-height:1.15; margin:4mm 0 2mm; color:#143a53; }
+p { margin:0 0 3mm; }
+.byline { margin:0 0 5mm; color:#173a51; font-size:11pt; font-weight:bold; }
+.deck { font-size:17pt; line-height:1.35; color:#476078; max-width:150mm; margin-bottom:7mm; }
+.metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; margin:6mm 0; }
+.metric { background:#edf6f5; padding:5mm 4mm; border-top:3px solid #008078; }
+.metric b { display:block; font-size:24pt; color:#064d4c; line-height:1.15; }
+.metric span { font-size:9pt; }
+table { border-collapse:collapse; width:100%; margin:3mm 0 5mm; font-size:9.1pt; }
+th { text-align:left; color:white; background:#214457; }
+td,th { padding:2mm 2.2mm; vertical-align:top; border-bottom:1px solid #d6e0e8; }
+tbody tr:nth-child(even) { background:#f0f5f8; }
+strong { color:#173a51; }
+.note { color:#41596b; font-size:9pt; }
+.caption { color:#496174; font-size:9pt; margin:2mm 0 5mm; }
+code,pre { font-family:monospace; }
+pre { white-space:pre-wrap; background:#edf4f7; padding:3mm; border-left:3px solid #177d78; font-size:8.8pt; }
+footer { position:absolute; bottom:2mm; left:0; right:0; padding-top:3mm; border-top:1px solid #cbd9e1; display:flex; justify-content:space-between; font-size:8.5pt;color:#496174; }
+a { color:#08605c; } svg { width:100%; max-height:87mm; display:block; }
+.flow { display:grid; grid-template-columns:repeat(5,1fr); gap:2mm; margin:3mm 0 4mm; }
+.flow div { font-size:8.8pt; padding:3mm 2.6mm; background:#eef6f6; border-top:2px solid #008078; }
+.flow b { display:block; margin-bottom:1mm; }
+.pipeline { max-height:138mm; }
+.chart { max-height:58mm; }
+.benchmarks { grid-template-columns:repeat(4,1fr); margin:4mm 0 3mm; }
+.benchmarks .metric { padding:3mm 2.6mm; }
+.benchmarks .metric b { font-size:18pt; }
+.benchmarks .metric span { font-size:8.2pt; }
+</style></head><body>
+<section class="page">
+<div class="kicker">Datazoic technical assessment · Solution document</div>
+<h1>ToolScale</h1>
+<p class="deck">Tool retrieval and policy-bound agent execution from tens of operations to thousands of available schemas.</p>
+<p class="byline">Subramanian Ramanathan</p>
+<h3>Executive summary</h3>
+<p>ToolScale keeps the full catalogue outside the model context. It retrieves an authorized shortlist, exposes native function schemas, and dispatches calls through an executor that validates parameters, approval and replay state. PostgreSQL stores the catalogue, vectors, checkpoints and sanitized audit events.</p>
+<div class="metrics">
+<div class="metric"><b>85.3%</b><span>Fixed-hybrid task success at 1,000 tools</span></div>
+<div class="metric"><b>80.0%</b><span>Fixed-hybrid task success at 5,000 tools</span></div>
+<div class="metric"><b>1,725</b><span>supported benchmark trials completed</span></div>
+</div>
+<h3>Understanding the Datazoic problem</h3>
+<p>The core problem is choosing and composing the right API operations without sending the full catalogue on each turn. Correctness includes retrieving prerequisites, constructing the right arguments, proving the outcome, and preventing unauthorized or duplicate writes. The assessment also calls for documentation RAG and search across system capabilities and history.</p>
+<h3>Alternative approaches and trade-offs</h3>
+<table><thead><tr><th>Option</th><th>Trade-off</th></tr></thead><tbody>
+<tr><td>All schemas in one prompt</td><td>Simple baseline with high prompt cost and a model-context ceiling.</td></tr>
+<tr><td>Dense shortlist</td><td>Low tooling overhead, with weaker disambiguation among near-duplicate operation names and descriptions.</td></tr>
+<tr><td>Hybrid retrieval with controlled orchestration</td><td>Combines complementary relevance signals and separates candidate discovery from the authority to execute.</td></tr>
+</tbody></table>
+<p><strong>Recommendation.</strong> Use the fixed hybrid shortlist as the default. Reserve bounded rediscovery for absent capabilities or multi-step dependencies. The fixed-first fallback is a recommendation and has no independent fifth-strategy benchmark. See <a href="#reproducibility">repository and reproducibility instructions</a>.</p>
+<footer><span>ToolScale · Final solution</span><span>01 / 07</span></footer>
+</section>
+
+<section class="page">
+<div class="kicker">Architecture and retrieval</div>
+<h2>From request to execution</h2>
+<h3>Recommended system architecture</h3>
+<svg viewBox="0 0 660 280" role="img" aria-label="Reviewer enters FastAPI agent, linked to model, retrieval, knowledge and system search, Postgres, executor and provider adapters.">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#356582"/></marker></defs>
+<g fill="none" stroke="#356582" stroke-width="2" marker-end="url(#arrow)">
+<path d="M115 44H155"/><path d="M320 44H363"/><path d="M238 72V108H92V128"/><path d="M238 72V128"/><path d="M282 72V104H460V128"/><path d="M92 178V203H220V219"/><path d="M270 178V219"/><path d="M450 178V203H331V219"/><path d="M542 153H566"/></g>
+<g fill="#eff6f8" stroke="#7eabb7"><rect x="6" y="20" width="109" height="50" rx="7"/><rect x="155" y="17" width="165" height="55" rx="7" fill="#dfeeea"/><rect x="363" y="20" width="151" height="50" rx="7"/><rect x="7" y="128" width="170" height="50" rx="7"/><rect x="197" y="128" width="150" height="50" rx="7"/><rect x="370" y="128" width="172" height="50" rx="7" fill="#dfeeea"/><rect x="566" y="128" width="90" height="50" rx="7"/><rect x="153" y="219" width="250" height="53" rx="7"/></g>
+<g text-anchor="middle" fill="#173a51" font-family="Arial" font-size="12.5">
+<text x="60" y="49">Reviewer UI</text><text x="238" y="39" font-weight="bold">FastAPI agent harness</text><text x="238" y="57">Turn and evidence protocol</text><text x="438" y="49">OpenAI Responses</text>
+<text x="92" y="149" font-weight="bold">Authorized retrieval</text><text x="92" y="165">BM25, pgvector, rerank</text>
+<text x="272" y="149" font-weight="bold">Knowledge / system</text><text x="272" y="165">Scoped search</text>
+<text x="456" y="149" font-weight="bold">Policy and executor</text><text x="456" y="165">Approval and recovery</text>
+<text x="611" y="149">HTTPX</text><text x="611" y="165">Mock / sandbox</text>
+<text x="278" y="241" font-weight="bold">PostgreSQL + pgvector</text><text x="278" y="258">Registry, checkpoints and audit</text>
+</g></svg>
+<p class="caption">Figure 1. The model proposes actions. The policy boundary controls dispatch and writes to the durable ledger.</p>
+<h3>Tool registry and ingestion</h3>
+<p>Postman, OpenAPI, and custom import paths normalize stable operation IDs while preserving versioned contracts. Postman metadata enters as an inert inventory until input/output schemas, scopes and side effects are reviewed. The official backup has 116 entries and 114 unique operations. Seventeen reviewed PayPal operations have executable mock routes. The other 97 are inventory-only. Directory contributes one custom executable operation.</p>
+<h3>Framework choice</h3>
+<table><thead><tr><th>Option</th><th>Strength and trade-off</th></tr></thead><tbody>
+<tr><td><a href="https://docs.langchain.com/oss/python/langchain/overview">LangChain</a></td><td>Agent primitives, integrations and middleware accelerate composition. ToolScale would still implement registry authorization, approval and the executor policy.</td></tr>
+<tr><td><a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph</a></td><td>Graph state, checkpoints and interrupts suit longer workflows. Its runtime would add a graph abstraction beside the existing Postgres execution ledger.</td></tr>
+<tr><td><strong><a href="https://developers.openai.com/api/docs/guides/function-calling">Custom OpenAI SDK harness</a></strong></td><td>Direct control over native schema exposure, tool dispatch and replay. ToolScale owns the checkpoint and resume logic, which is tested alongside the executor.</td></tr>
+</tbody></table>
+<footer><span>ToolScale · Final solution</span><span>02 / 07</span></footer>
+</section>
+
+<section class="page" id="retrieval">
+<div class="kicker">Hybrid tool retrieval</div>
+<h2>From catalogue to six schemas</h2>
+<p>ToolScale normalizes the request and can split multi-step intents before retrieval. Operation aliases, service and category hints, and diversity help separate similar actions across services.</p>
+<svg class="pipeline" viewBox="0 0 660 466" role="img" aria-label="Filter by tenant, scopes, environment, and review status. Search authorized tools with BM25 and dense retrieval in parallel, fuse ranks, rerank with a cross-encoder, then expose the six leading schemas to the model.">
+<defs><marker id="pipe-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#356582"/></marker></defs>
+<g stroke="#356582" fill="none" stroke-width="2" marker-end="url(#pipe-arrow)">
+<path d="M330 61V87H157V106"/><path d="M330 61V87H503V106"/>
+<path d="M157 171V192H269V214"/><path d="M503 171V192H391V214"/>
+<path d="M330 270V296"/><path d="M330 352V378"/>
+</g>
+<g fill="#eff6f8" stroke="#7eabb7" stroke-width="1.25">
+<rect x="102" y="5" width="456" height="56" rx="8" fill="#dfeeea"/>
+<rect x="14" y="106" width="286" height="65" rx="8"/>
+<rect x="360" y="106" width="286" height="65" rx="8"/>
+<rect x="102" y="214" width="456" height="56" rx="8"/>
+<rect x="102" y="296" width="456" height="56" rx="8"/>
+<rect x="102" y="378" width="456" height="65" rx="8" fill="#dfeeea"/>
+</g>
+<g fill="#173a51" font-family="Arial" text-anchor="middle" font-size="14">
+<text x="330" y="29" font-weight="bold">1 · Authorization filter</text><text x="330" y="49">Keep eligible tools by tenant, scope, environment and review status.</text>
+<text x="157" y="131" font-weight="bold">2A · BM25</text><text x="157" y="151">Match names, aliases and metadata.</text>
+<text x="503" y="131" font-weight="bold">2B · Dense retrieval</text><text x="503" y="151">Rank semantic matches in pgvector.</text>
+<text x="330" y="238" font-weight="bold">3 · Rank fusion</text><text x="330" y="258">Combine lexical and dense ranks into one candidate list.</text>
+<text x="330" y="320" font-weight="bold">4 · Cross-encoder reranking</text><text x="330" y="340">Rescore the leading query–tool pairs with a light reranker weight.</text>
+<text x="330" y="404" font-weight="bold">5 · Expose the top six schemas</text><text x="330" y="425">Fixed hybrid sends up to six API schemas plus permanent tools.</text>
+</g></svg>
+<p class="caption">Figure 2. The fixed-hybrid path. The executor rechecks policy before a selected operation can run.</p>
+<p>C holds its fixed shortlist. Strategy D can expand to ten candidates and perform bounded rediscovery when the model requests it. At 5,000 tools, the frozen fresh retrieval-only study reached 90.4% Recall@6 and 92.3% adaptive coverage. The <a href="#results">native task results</a> measure completion separately.</p>
+<footer><span>ToolScale · Final solution</span><span>03 / 07</span></footer>
+</section>
+
+<section class="page">
+<div class="kicker">Execution and reliability</div>
+<h2>Propose, approve, execute</h2>
+<h3>Agent orchestration and state management</h3>
+<p>The harness loads authorized schemas into the Responses API and accepts structured outcomes. It stores encrypted provider reasoning items where returned, assistant calls, validated step results and shortlists at checkpoints. Time, discovery and call budgets bound the loop. A confirmation binds the actor, tenant, environment, tool version and exact normalized arguments.</p>
+<h3>PayPal multi-step example</h3>
+<div class="flow"><div><b>1. Discover</b>Expose eligible invoice functions.</div><div><b>2. Approve</b>Confirm USD 50 draft creation.</div><div><b>3. Execute</b>Create the draft and save its ID.</div><div><b>4. Approve</b>Confirm sending that draft.</div><div><b>5. Verify</b>Record the send outcome or reconcile.</div></div>
+<p>The native demo created a draft for a synthetic buyer, approved both writes, and sent the ID returned by the mock provider. In the cross-service dispute demo, Directory resolved the app customer to TX-1 and a PayPal lookup found PP-D-DEMO.</p>
+<h3>Documentation RAG and system search</h3>
+<p>Documentation retrieval uses separately indexed chunks with source citations. System search queries visible capabilities, integrations, run history and sanitized logs. Structured answers cite successful step IDs, trusted source URLs or scoped system-search evidence. Executable discovery and system-capability search are separate tool contracts.</p>
+<h3>Security, error handling and observability</h3>
+<table><thead><tr><th>Risk</th><th>Control and verification</th></tr></thead><tbody>
+<tr><td>Wrong caller or unavailable operation</td><td>Application-level tenant and actor checks, tool scope checks, reviewed schema versions and permitted provider origins.</td></tr>
+<tr><td>Duplicate or uncertain write</td><td>Persist confirmation and dispatch intent, fingerprint arguments, retry safe reads, reconcile an uncertain write through an authorized lookup or enter review.</td></tr>
+<tr><td>Untrusted model or API data</td><td>Validate arguments and responses. Keep prompt and provider content separate from policy authority.</td></tr>
+<tr><td>Unexplained outcomes</td><td>Sanitized discovery scores, exposures, validation, retries, transport status, and usage in the timeline. Optional OpenTelemetry spans.</td></tr>
+</tbody></table>
+<p><strong>Verification.</strong> All 16 automated tests passed. Six native LLM demos succeeded against stateful mock APIs.</p>
+<p class="note">Sandbox mode is opt-in and read-only in this reviewer configuration. Live Sandbox OAuth, entitlements and response variants remain unverified. The reported native experiments used the mock adapters.</p>
+<footer><span>ToolScale · Final solution</span><span>04 / 07</span></footer>
+</section>
+
+<section class="page" id="results">
+<div class="kicker">Evidence and comparative results</div>
+<h2>Measured performance</h2>
+<h3>Evaluation methodology</h3>
+<p>Use 25 development and 75 held-out prompts with nested catalogues at 10, 50, 100, 500, 1,000 and 5,000 tools. Fresh retrieval confirmation uses 26 separately authored requests. Compare four strategies with the same pinned GPT-5.4 mini snapshot, fixture state and scorer. At 5,000, 18 reviewed definitions are joined by 4,982 synthetic distractors. Task success checks actions, parameters, final outcome and side effects. Retrieval recall, tool accuracy, tokens and latency are separate metrics.</p>
+<h3>Measured native results</h3>
+<svg class="chart" viewBox="0 0 660 229" role="img" aria-label="Task success at 1,000 and 5,000 tools. Direct 74.7 percent and unsupported. Dense 57.3 and 53.3 percent. Fixed hybrid 85.3 and 80.0 percent. Dynamic hybrid 76.0 and 68.0 percent.">
+<g font-family="Arial" font-size="12" fill="#173a51">
+<rect x="158" y="9" width="18" height="10" rx="2" fill="#356582"/><text x="183" y="18">1,000 tools</text>
+<rect x="287" y="9" width="18" height="10" rx="2" fill="#008078"/><text x="312" y="18">5,000 tools</text>
+<path d="M158 31V204H593" fill="none" stroke="#89a0ac"/>
+<g font-size="10" text-anchor="middle"><text x="158" y="220">0%</text><text x="266.75" y="220">25%</text><text x="375.5" y="220">50%</text><text x="484.25" y="220">75%</text><text x="593" y="220">100%</text></g>
+<text x="6" y="54" font-weight="bold">A · Direct</text><rect x="158" y="37" width="324.80" height="13" rx="2" fill="#356582"/><text x="489.80" y="48" font-size="11">74.7%</text><text x="161" y="66" fill="#496174" font-size="11">Unsupported</text><text x="6" y="97" font-weight="bold">B · Fixed dense</text><rect x="158" y="80" width="249.40" height="13" rx="2" fill="#356582"/><text x="414.40" y="91" font-size="11">57.3%</text><rect x="158" y="97" width="232.00" height="13" rx="2" fill="#008078"/><text x="397.00" y="108" font-size="11">53.3%</text><text x="6" y="140" font-weight="bold">C · Fixed hybrid</text><rect x="158" y="123" width="371.20" height="13" rx="2" fill="#356582"/><text x="536.20" y="134" font-size="11">85.3%</text><rect x="158" y="140" width="348.00" height="13" rx="2" fill="#008078"/><text x="513.00" y="151" font-size="11">80.0%</text><text x="6" y="183" font-weight="bold">D · Dynamic hybrid</text><rect x="158" y="166" width="330.60" height="13" rx="2" fill="#356582"/><text x="495.60" y="177" font-size="11">76.0%</text><rect x="158" y="183" width="295.80" height="13" rx="2" fill="#008078"/><text x="460.80" y="194" font-size="11">68.0%</text></g></svg>
+<p class="caption">Figure 3. Native task success. Each supported bar represents 75 held-out cases.</p>
+<table><thead><tr><th>Strategy</th><th>1,000<br>Task success</th><th>1,000<br>Tool sequence</th><th>1,000<br>Parameter accuracy</th><th>1,000<br>P95</th><th>5,000<br>Task success</th></tr></thead><tbody>
+<tr><td>A · Direct</td><td>74.7%</td><td>89.3%</td><td>85.7%</td><td>28.93 s</td><td>Unsupported</td></tr>
+<tr><td>B · Fixed dense</td><td>57.3%</td><td>69.3%</td><td>48.6%</td><td>9.65 s</td><td>53.3%</td></tr>
+<tr><td><strong>C · Fixed hybrid</strong></td><td><strong>85.3%</strong></td><td>93.3%</td><td>97.1%</td><td><strong>8.15 s</strong></td><td><strong>80.0%</strong></td></tr>
+<tr><td>D · Dynamic hybrid</td><td>76.0%</td><td>85.3%</td><td>85.7%</td><td>9.87 s</td><td>68.0%</td></tr>
+</tbody></table>
+<p class="note">Parameter accuracy applies to parameter-bearing cases.</p>
+<h3>Fixed hybrid versus direct at 1,000 tools</h3>
+<div class="metrics benchmarks">
+<div class="metric"><b>98.7%</b><span>Fewer mean input tokens</span></div>
+<div class="metric"><b>85.8%</b><span>Lower mean API cost</span></div>
+<div class="metric"><b>+10.6 pp</b><span>Task success improvement</span></div>
+<div class="metric"><b>71.8%</b><span>Lower measured P95 latency</span></div>
+</div>
+<p class="note">Changes use the table precision for task success and displayed costs. Direct averaged 203,115 input tokens and $0.0211 per trial. Fixed hybrid averaged 2,653 input tokens and $0.0030. The observed P95 includes pacing waits for resumed trials, and original and resumed concurrency differed.</p>
+<footer><span>ToolScale · Final solution</span><span>05 / 07</span></footer>
+</section>
+
+<section class="page">
+<div class="kicker">Failure analysis and limits</div>
+<h2>What the measurements support</h2>
+<h3>Failure analysis and architecture recommendation</h3>
+<p>Historic retrieval misses included absent candidates, crowded distractors and reranker demotion. At 5,000 tools, archival C had nine generation misses, three outside the rerank window, four demotions and one other shortlist miss. The frozen ranker improved historical Recall@6 from 66.7% to 97.8%. Fresh-set Recall@6 was 90.4%.</p>
+<p>Across 450 paired cases, C succeeded on 381 and D on 332. On 37 system questions, D used executable discovery and finished without system-search evidence. Other differences included missing schemas, skipped actions and date-boundary errors. Fixed hybrid is the best measured default. Route system and documentation questions to their evidence-producing tools, and keep model-directed rediscovery as a bounded fallback for missing or newly required API capabilities.</p>
+<h3>Context and coverage limits</h3>
+<p>At 1,000 tools, C averaged about $0.0030 per trial versus $0.0211 for A. At 5,000 tools, C exposed 97.8% of expected API operations, with 9.54 s P95 and about $0.0030 per trial. A's authenticated preflight accepted 1,002 definitions. The 5,002-definition payload exceeded the model context. All 1,725 supported benchmark trials completed, including a budgeted resume of 179 trials for $2.01 with its availability probe.</p>
+<h3>Limitations and production scaling</h3>
+<p>The verified scope is a reviewer environment with one model snapshot, one fixture suite and one scored outcome per cell. The mock provider keeps its state in memory. Seventeen PayPal operations have reviewed mock contracts. Production deployment requires dependency review, actual provider contract checks, durable background execution, quotas, identity and tenant-aware secret management.</p>
+<table><thead><tr><th>Milestone</th><th>Engineering work</th></tr></thead><tbody>
+<tr><td>Reviewer-scale</td><td>Loopback deployment, seeded mock fixtures, PostgreSQL and reproducible retrieval evidence.</td></tr>
+<tr><td>Provider readiness</td><td>Expand reviewed contracts and verify Sandbox entitlement, pagination, errors and status reconciliation before enabling routes.</td></tr>
+<tr><td>Operational scale</td><td>Move work to durable workers, add per-tenant quotas and stronger identity and database isolation. Evaluate approximate indexes against exact recall and latency.</td></tr>
+<tr><td>Security release gate</td><td>The updated reviewer lockfile cleared the advisory scan. Preserve the model trust boundary and verify future updates with the frozen data.</td></tr>
+</tbody></table>
+<footer><span>ToolScale · Final solution</span><span>06 / 07</span></footer>
+</section>
+<section class="page" id="reproducibility">
+<div class="kicker">Readiness and reproducibility</div>
+<h2>Reproduce the evidence</h2>
+<h3>Repository and reproducibility instructions</h3>
+<p>Run these commands from the repository root. A checkout with no OpenAI key uses the scripted demo mode. The setup script loads a local .env if present. Native reproduction requires explicitly configured OpenAI access and incurs model usage.</p>
+<pre>./scripts/dev
+uv run --no-sync pytest -q -rs
+npm run --prefix frontend build
+uv run --no-sync python -m evaluation.quality --split fresh \
+  --output artifacts/retrieval-recheck</pre>
+<table><thead><tr><th>Repository path</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>README.md</code></td><td>Setup, architecture, screenshots, demos and benchmark interpretation.</td></tr>
+<tr><td><code>evaluation/</code></td><td>Frozen fixtures, catalogue generator, scoring and reproducible runners.</td></tr>
+<tr><td><code>artifacts/llm-benchmark-consolidated/</code></td><td><code>strategy_summary.csv</code>, <code>matched_strategy_metrics.csv</code>, <code>task_trials.json</code>, preflight, budget and paired traces.</td></tr>
+<tr><td><code>artifacts/retrieval-fresh/</code></td><td>Independent retrieval confirmation. Baseline misses are in <code>artifacts/retrieval-diagnostics/</code>.</td></tr>
+<tr><td><code>DEPENDENCY_AUDIT.md</code><br><code>SUBMISSION_READINESS.md</code></td><td>Advisory reachability, verification and packaging status. Historical dependency pins are in <code>artifacts/repository-audit/benchmark-runtime/</code>.</td></tr>
+</tbody></table>
+<p class="note">Sources include the <a href="https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json">pinned official PayPal backup</a> and the <a href="https://developers.openai.com/api/docs/models/gpt-5.4-mini">OpenAI model reference and rates</a>. Use the repository-relative paths above to reproduce the benchmark and verify the results. The final GitHub URL will be added after publication.</p>
+<footer><span>ToolScale · Final solution</span><span>07 / 07</span></footer>
+</section>
+</body></html>

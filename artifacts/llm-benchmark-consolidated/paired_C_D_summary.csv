@@ -1,0 +1,7 @@
+C_discovery_calls,C_only,C_win_reasons,D_discovery_calls,D_only,both_fail,both_succeed,pairs,size
+1,14,"{""schema exposed but expected action sequence absent"": 1, ""expected schema never exposed"": 2, ""arguments failed oracle"": 3, ""wrong terminal outcome after expected action"": 8}",0.88,2,7,52,75,10
+1,12,"{""expected schema never exposed"": 3, ""arguments failed oracle"": 3, ""wrong terminal outcome after expected action"": 6}",0.8,8,6,49,75,50
+1,14,"{""final content or side effects failed oracle"": 2, ""expected schema never exposed"": 2, ""schema exposed but expected action sequence absent"": 3, ""arguments failed oracle"": 1, ""wrong terminal outcome after expected action"": 6}",0.84,5,4,52,75,100
+1,13,"{""schema exposed but expected action sequence absent"": 2, ""final content or side effects failed oracle"": 2, ""expected schema never exposed"": 1, ""arguments failed oracle"": 2, ""wrong terminal outcome after expected action"": 6}",0.8933333333333333,5,6,51,75,500
+1,11,"{""expected schema never exposed"": 2, ""schema exposed but expected action sequence absent"": 1, ""arguments failed oracle"": 1, ""wrong terminal outcome after expected action"": 7}",0.88,4,7,53,75,1000
+1,14,"{""expected schema never exposed"": 2, ""schema exposed but expected action sequence absent"": 2, ""arguments failed oracle"": 3, ""wrong terminal outcome after expected action"": 7}",0.88,5,10,46,75,5000

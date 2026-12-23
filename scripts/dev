@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export DATABASE_URL="${DATABASE_URL:-postgresql://toolscale:toolscale@127.0.0.1:${TOOLSCALE_DB_PORT:-55432}/toolscale}"
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-2}"
+docker compose up -d --wait db
+uv sync --python 3.12 --extra local-models
+if [[ "${TOOLSCALE_UI:-1}" == "1" ]]; then
+    npm ci --prefix frontend --no-audit --no-fund
+    npm run --prefix frontend build
+fi
+set --
+if [[ -f .env ]]; then set -- --env-file .env; fi
+exec uv run --no-sync "$@" uvicorn toolscale.api:app --host 127.0.0.1 --port "${TOOLSCALE_PORT:-8000}"

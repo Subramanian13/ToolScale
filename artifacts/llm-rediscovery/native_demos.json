@@ -1,0 +1,64 @@
+[
+  {
+    "demo": "rediscovery",
+    "native_model": "gpt-5.4-mini-2026-03-17",
+    "run_id": "ac19330d68a949359fe7cc25b0bdf446",
+    "passed": true,
+    "status": "completed",
+    "message": "Resolved internal customer user_123 to merchant transaction ID TX-1, then listed PayPal disputes for that transaction. One open dispute was found: dispute_id PP-D-DEMO with dispute_state REQUIRED_ACTION and status WAITING_FOR_SELLER_RESPONSE.",
+    "evidence": [
+      "3c39d57c3332471f9f208e6f10e12439",
+      "8be0a7590aae45fe80287dee42e3b8d1"
+    ],
+    "effect_confirmations": [],
+    "calls": [
+      "Resolve customer transactions",
+      "List disputes"
+    ],
+    "meta_calls": [
+      "discover_tools",
+      "discover_tools"
+    ],
+    "schema_exposure": [
+      [],
+      [
+        "Resolve customer transactions",
+        "List disputes",
+        "Show captured payment details",
+        "List transactions",
+        "List invoices",
+        "Refund captured payment"
+      ],
+      [
+        "Resolve customer transactions",
+        "List disputes",
+        "Show captured payment details",
+        "List transactions",
+        "List invoices",
+        "Refund captured payment"
+      ],
+      [
+        "List disputes",
+        "List transactions",
+        "Show dispute details",
+        "Show invoice details",
+        "Show captured payment details",
+        "List all balances"
+      ],
+      [
+        "List disputes",
+        "List transactions",
+        "Show dispute details",
+        "Show invoice details",
+        "Show captured payment details",
+        "List all balances"
+      ]
+    ],
+    "reconciled": false,
+    "elapsed_ms": 7527.36,
+    "input_tokens": 6894,
+    "cached_input_tokens": 1536,
+    "output_tokens": 359,
+    "priced_usage_usd": 0.005749
+  }
+]

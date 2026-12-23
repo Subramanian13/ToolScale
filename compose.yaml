@@ -1,0 +1,18 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
+    environment:
+      POSTGRES_DB: toolscale
+      POSTGRES_USER: toolscale
+      POSTGRES_PASSWORD: toolscale
+    ports:
+      - "127.0.0.1:${TOOLSCALE_DB_PORT:-55432}:5432"
+    volumes:
+      - toolscale_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U toolscale -d toolscale"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+volumes:
+  toolscale_data:

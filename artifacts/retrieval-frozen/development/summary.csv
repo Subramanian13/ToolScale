@@ -1,0 +1,3 @@
+cases,mean_active_schema_tokens,mean_adaptive_recall,mean_candidate_recall,mean_chain_at6,mean_r10,mean_r20,mean_r3,mean_r6,mean_selected,mean_tokens10,mean_tokens20,mean_tokens3,mean_tokens6,p50_ms,p95_ms,rediscovery_cases,rediscovery_p95_ms,rediscovery_union_recall,size,split,variant
+20,868,0.9,1.0,0.9,0.9,0.95,0.9,0.9,7.4,1183.75,2402.85,373.35,707.95,84.01504199719056,138.59333301661536,5,229.60962500656024,1.0,1000,dev,frozen
+20,857.15,0.9,1.0,0.9,0.9,0.9,0.9,0.9,7.4,1171,2362.6,370.6,699.05,207.73224998265505,299.3590830010362,5,508.7121659889817,1.0,5000,dev,frozen

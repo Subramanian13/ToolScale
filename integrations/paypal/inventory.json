@@ -1,0 +1,1038 @@
+{
+  "source": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json",
+  "sha256": "e3fcfc9de2408a6de51e28660c8db6f24efb3f0b061879fc03e5b729d05d5a51",
+  "collection_id": "92a85d0e-51e7-47da-9f83-c45dcb1cdf24",
+  "counts": {
+    "unique_operations": 114,
+    "request_leaves": 116,
+    "duplicate_request_leaves": 2
+  },
+  "operations": [
+    {
+      "service": "paypal",
+      "category": "Authorization",
+      "title": "Generate access_token",
+      "method": "POST",
+      "path": "/v1/oauth2/token",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Authorization",
+      "title": "Terminate access_token",
+      "method": "POST",
+      "path": "/v1/oauth2/token/terminate",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Authorization",
+      "title": "User Info",
+      "method": "GET",
+      "path": "/v1/identity/oauth2/userinfo",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Authorization",
+      "title": "Generate client_token",
+      "method": "POST",
+      "path": "/v1/identity/generate-token",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Orders",
+      "title": "Create order",
+      "method": "POST",
+      "path": "/v2/checkout/orders",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Orders",
+      "title": "Confirm Payment Source",
+      "method": "POST",
+      "path": "/v2/checkout/orders/{order_id}/confirm-payment-source",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Orders",
+      "title": "Show order details",
+      "method": "GET",
+      "path": "/v2/checkout/orders/{order_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Orders",
+      "title": "Update order",
+      "method": "PATCH",
+      "path": "/v2/checkout/orders/{order_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Orders",
+      "title": "Authorize payment for order",
+      "method": "POST",
+      "path": "/v2/checkout/orders/{order_id}/authorize",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Orders",
+      "title": "Capture payment for order",
+      "method": "POST",
+      "path": "/v2/checkout/orders/{order_id}/capture",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Orders",
+      "title": "Add tracking information for an order",
+      "method": "POST",
+      "path": "/v2/checkout/orders/{order_id}/track",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Orders",
+      "title": "Update tracking information for an order",
+      "method": "PATCH",
+      "path": "/v2/checkout/orders/{order_id}/trackers/{tracking_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payments",
+      "title": "Show details for authorized payment",
+      "method": "GET",
+      "path": "/v2/payments/authorizations/{authorization_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payments",
+      "title": "Reauthorize authorized payment",
+      "method": "POST",
+      "path": "/v2/payments/authorizations/{authorization_id}/reauthorize",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payments",
+      "title": "Void authorized payment",
+      "method": "POST",
+      "path": "/v2/payments/authorizations/{authorization_id}/void",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payments",
+      "title": "Capture authorized payment",
+      "method": "POST",
+      "path": "/v2/payments/authorizations/{authorization_id}/capture",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payments",
+      "title": "Show captured payment details",
+      "method": "GET",
+      "path": "/v2/payments/captures/{capture_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payments",
+      "title": "Refund captured payment",
+      "method": "POST",
+      "path": "/v2/payments/captures/{capture_id}/refund",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payments",
+      "title": "Show refund details",
+      "method": "GET",
+      "path": "/v2/payments/refunds/{refund_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Invoices / Invoices",
+      "title": "Generate invoice number",
+      "method": "POST",
+      "path": "/v2/invoicing/generate-next-invoice-number",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Invoices / Invoices",
+      "title": "Create draft invoice",
+      "method": "POST",
+      "path": "/v2/invoicing/invoices",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Invoices / Invoices",
+      "title": "Show invoice details",
+      "method": "GET",
+      "path": "/v2/invoicing/invoices/{invoice_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Invoices / Invoices",
+      "title": "List invoices",
+      "method": "GET",
+      "path": "/v2/invoicing/invoices",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Invoices / Invoices",
+      "title": "Generate QR code",
+      "method": "POST",
+      "path": "/v2/invoicing/invoices/{invoice_id}/generate-qr-code",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Invoices / Invoices",
+      "title": "Fully update invoice",
+      "method": "PUT",
+      "path": "/v2/invoicing/invoices/{invoice_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Invoices / Invoices",
+      "title": "Send invoice",
+      "method": "POST",
+      "path": "/v2/invoicing/invoices/{invoice_id}/send",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Invoices / Invoices",
+      "title": "Send invoice reminder",
+      "method": "POST",
+      "path": "/v2/invoicing/invoices/{invoice_id}/remind",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Invoices / Invoices",
+      "title": "Cancel sent invoice",
+      "method": "POST",
+      "path": "/v2/invoicing/invoices/{invoice_id}/cancel",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Invoices / Invoices",
+      "title": "Delete invoice",
+      "method": "DELETE",
+      "path": "/v2/invoicing/invoices/{invoice_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Invoices / Invoices",
+      "title": "Search for invoices",
+      "method": "POST",
+      "path": "/v2/invoicing/search-invoices",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Invoices / Invoices",
+      "title": "Record payment for invoice",
+      "method": "POST",
+      "path": "/v2/invoicing/invoices/{invoice_id}/payments",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Invoices / Invoices",
+      "title": "Delete external payment",
+      "method": "DELETE",
+      "path": "/v2/invoicing/invoices/{invoice_id}/payments/{transaction_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Invoices / Invoices",
+      "title": "Record refund for invoice",
+      "method": "POST",
+      "path": "/v2/invoicing/invoices/{invoice_id}/refunds",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Invoices / Invoices",
+      "title": "Delete external refund",
+      "method": "DELETE",
+      "path": "/v2/invoicing/invoices/{invoice_id}/refunds/{transaction_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Invoices / Templates",
+      "title": "List templates",
+      "method": "GET",
+      "path": "/v2/invoicing/templates",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Invoices / Templates",
+      "title": "Create template",
+      "method": "POST",
+      "path": "/v2/invoicing/templates",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Invoices / Templates",
+      "title": "Show template details",
+      "method": "GET",
+      "path": "/v2/invoicing/templates/{template_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Invoices / Templates",
+      "title": "Fully update template",
+      "method": "PUT",
+      "path": "/v2/invoicing/templates/{template_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Invoices / Templates",
+      "title": "Delete template",
+      "method": "DELETE",
+      "path": "/v2/invoicing/templates/{template_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Subscriptions / Catalog Products",
+      "title": "Create product",
+      "method": "POST",
+      "path": "/v1/catalogs/products",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Subscriptions / Catalog Products",
+      "title": "List products",
+      "method": "GET",
+      "path": "/v1/catalogs/products",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Subscriptions / Catalog Products",
+      "title": "Show product details",
+      "method": "GET",
+      "path": "/v1/catalogs/products/{product_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Subscriptions / Catalog Products",
+      "title": "Update product",
+      "method": "PATCH",
+      "path": "/v1/catalogs/products/{product_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Subscriptions / Plans",
+      "title": "Create plan",
+      "method": "POST",
+      "path": "/v1/billing/plans",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Subscriptions / Plans",
+      "title": "List plans",
+      "method": "GET",
+      "path": "/v1/billing/plans",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Subscriptions / Plans",
+      "title": "Show plan details",
+      "method": "GET",
+      "path": "/v1/billing/plans/{billing_plan_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Subscriptions / Plans",
+      "title": "Update plan",
+      "method": "PATCH",
+      "path": "/v1/billing/plans/{billing_plan_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Subscriptions / Plans",
+      "title": "Deactivate plan",
+      "method": "POST",
+      "path": "/v1/billing/plans/{billing_plan_id}/deactivate",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Subscriptions / Plans",
+      "title": "Activate plan",
+      "method": "POST",
+      "path": "/v1/billing/plans/{billing_plan_id}/activate",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Subscriptions / Plans",
+      "title": "Update pricing",
+      "method": "POST",
+      "path": "/v1/billing/plans/{billing_plan_id}/update-pricing-schemes",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Subscriptions / Subscriptions",
+      "title": "Create subscription",
+      "method": "POST",
+      "path": "/v1/billing/subscriptions",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Subscriptions / Subscriptions",
+      "title": "Show subscription details",
+      "method": "GET",
+      "path": "/v1/billing/subscriptions/{subscription_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Subscriptions / Subscriptions",
+      "title": "Update subscription",
+      "method": "PATCH",
+      "path": "/v1/billing/subscriptions/{subscription_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Subscriptions / Subscriptions",
+      "title": "Revise plan or quantity of subscription",
+      "method": "POST",
+      "path": "/v1/billing/subscriptions/{subscription_id}/revise",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Subscriptions / Subscriptions",
+      "title": "Suspend subscription",
+      "method": "POST",
+      "path": "/v1/billing/subscriptions/{subscription_id}/suspend",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Subscriptions / Subscriptions",
+      "title": "Activate subscription",
+      "method": "POST",
+      "path": "/v1/billing/subscriptions/{subscription_id}/activate",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Subscriptions / Subscriptions",
+      "title": "Cancel subscription",
+      "method": "POST",
+      "path": "/v1/billing/subscriptions/{subscription_id}/cancel",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Subscriptions / Subscriptions",
+      "title": "Capture authorized payment on subscription",
+      "method": "POST",
+      "path": "/v1/billing/subscriptions/{subscription_id}/capture",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Subscriptions / Subscriptions",
+      "title": "List transactions for subscription",
+      "method": "GET",
+      "path": "/v1/billing/subscriptions/{subscription_id}/transactions",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payouts",
+      "title": "Create batch payout",
+      "method": "POST",
+      "path": "/v1/payments/payouts",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payouts",
+      "title": "Show payout batch details",
+      "method": "GET",
+      "path": "/v1/payments/payouts/{payout_batch_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payouts",
+      "title": "Show payout item details",
+      "method": "GET",
+      "path": "/v1/payments/payouts-item/{payout_item_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payouts",
+      "title": "Cancel unclaimed payout item",
+      "method": "POST",
+      "path": "/v1/payments/payouts-item/{payout_item_id}/cancel",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Webhooks",
+      "title": "List available events",
+      "method": "GET",
+      "path": "/v1/notifications/webhooks-event-types",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Webhooks",
+      "title": "Create webhook",
+      "method": "POST",
+      "path": "/v1/notifications/webhooks",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Webhooks",
+      "title": "List webhooks",
+      "method": "GET",
+      "path": "/v1/notifications/webhooks",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Webhooks",
+      "title": "Show webhook details",
+      "method": "GET",
+      "path": "/v1/notifications/webhooks/{webhook_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Webhooks",
+      "title": "List event notifications",
+      "method": "GET",
+      "path": "/v1/notifications/webhooks-events",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Webhooks",
+      "title": "List event subscriptions for webhook",
+      "method": "GET",
+      "path": "/v1/notifications/webhooks/{webhook_id}/event-types",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Webhooks",
+      "title": "Show event notification details",
+      "method": "GET",
+      "path": "/v1/notifications/webhooks-events/{event_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Webhooks",
+      "title": "Verify webhook signature",
+      "method": "POST",
+      "path": "/v1/notifications/verify-webhook-signature",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Webhooks",
+      "title": "Resend event notification",
+      "method": "POST",
+      "path": "/v1/notifications/webhooks-events/{event_id}/resend",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Webhooks",
+      "title": "Simulate webhook event",
+      "method": "POST",
+      "path": "/v1/notifications/simulate-event",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Webhooks",
+      "title": "Update webhook",
+      "method": "PATCH",
+      "path": "/v1/notifications/webhooks/{webhook_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Webhooks",
+      "title": "Delete webhook",
+      "method": "DELETE",
+      "path": "/v1/notifications/webhooks/{webhook_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Shipment Tracking",
+      "title": "Add tracking information for multiple PayPal transactions",
+      "method": "POST",
+      "path": "/v1/shipping/trackers-batch",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Shipment Tracking",
+      "title": "Show tracking information",
+      "method": "GET",
+      "path": "/v1/shipping/trackers/{tracking_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Shipment Tracking",
+      "title": "Update or cancel tracking information for PayPal transaction",
+      "method": "PUT",
+      "path": "/v1/shipping/trackers/{tracking_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Transaction Search",
+      "title": "List transactions",
+      "method": "GET",
+      "path": "/v1/reporting/transactions",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Transaction Search",
+      "title": "List all balances",
+      "method": "GET",
+      "path": "/v1/reporting/balances",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Currency Exchange",
+      "title": "Create currency exchange quote",
+      "method": "POST",
+      "path": "/v2/pricing/quote-exchange-rates",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Currency Exchange",
+      "title": "Get currency exchange quote",
+      "method": "GET",
+      "path": "/v2/pricing/quote-exchange-rates/{fx_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Disputes",
+      "title": "List disputes",
+      "method": "GET",
+      "path": "/v1/customer/disputes",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Disputes",
+      "title": "Show dispute details",
+      "method": "GET",
+      "path": "/v1/customer/disputes/{dispute_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Disputes",
+      "title": "Accept claim",
+      "method": "POST",
+      "path": "/v1/customer/disputes/{dispute_id}/accept-claim",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Disputes",
+      "title": "Appeal dispute",
+      "method": "POST",
+      "path": "/v1/customer/disputes/{dispute_id}/appeal",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Disputes",
+      "title": "Settle dispute",
+      "method": "POST",
+      "path": "/v1/customer/disputes/{dispute_id}/adjudicate",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Disputes",
+      "title": "Update dispute status",
+      "method": "POST",
+      "path": "/v1/customer/disputes/{dispute_id}/require-evidence",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Disputes",
+      "title": "Make offer to resolve dispute",
+      "method": "POST",
+      "path": "/v1/customer/disputes/{dispute_id}/make-offer",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Disputes",
+      "title": "Provide evidence",
+      "method": "POST",
+      "path": "/v1/customer/disputes/{dispute_id}/provide-evidence",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Disputes",
+      "title": "Acknowledge returned item",
+      "method": "POST",
+      "path": "/v1/customer/disputes/{dispute_id}/acknowledge-return-item",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Disputes",
+      "title": "Provide supporting information for dispute",
+      "method": "POST",
+      "path": "/v1/customer/disputes/{dispute_id}/provide-supporting-info",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Disputes",
+      "title": "Escalate dispute to claim",
+      "method": "POST",
+      "path": "/v1/customer/disputes/{dispute_id}/escalate",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Disputes",
+      "title": "Accept offer to resolve dispute",
+      "method": "POST",
+      "path": "/v1/customer/disputes/{dispute_id}/accept-offer",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Disputes",
+      "title": "Send message about dispute to other party",
+      "method": "POST",
+      "path": "/v1/customer/disputes/{dispute_id}/send-message",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Disputes",
+      "title": "Deny offer to resolve dispute",
+      "method": "POST",
+      "path": "/v1/customer/disputes/{dispute_id}/deny-offer",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Disputes",
+      "title": "Partially update dispute",
+      "method": "PATCH",
+      "path": "/v1/customer/disputes/{dispute_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Onboarding (Limited Release) / Manage Accounts",
+      "title": "Create managed account",
+      "method": "POST",
+      "path": "/v3/customer/managed-accounts",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Onboarding (Limited Release) / Manage Accounts",
+      "title": "Search managed account through external id",
+      "method": "GET",
+      "path": "/v3/customer/managed-accounts",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Onboarding (Limited Release) / Manage Accounts",
+      "title": "Search managed account by Seller Id",
+      "method": "GET",
+      "path": "/v3/customer/managed-accounts/{id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Onboarding (Limited Release) / Manage Accounts",
+      "title": "Partially updates information for a managed account",
+      "method": "PATCH",
+      "path": "/v3/customer/managed-accounts/{id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Onboarding (Limited Release) / Manage Accounts",
+      "title": "Shows collection of registered wallet domains",
+      "method": "GET",
+      "path": "/v3/customer/managed-accounts/{id}/wallet-domains",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Onboarding (Limited Release) / Manage Accounts",
+      "title": "Upload document by verification token",
+      "method": "POST",
+      "path": "/v1/customer/supporting-documents/{token}/upload",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payment Method Tokens / Vault Payment Source - Setup Tokens",
+      "title": "Create a setup token",
+      "method": "POST",
+      "path": "/v3/vault/setup-tokens",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payment Method Tokens / Vault Payment Source - Setup Tokens",
+      "title": "Retrieve a setup token",
+      "method": "GET",
+      "path": "/v3/vault/setup-tokens/{setup_token_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payment Method Tokens / Vault Payment Source - Payment token",
+      "title": "Create payment token",
+      "method": "POST",
+      "path": "/v3/vault/payment-tokens",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payment Method Tokens / Vault Payment Source - Payment token",
+      "title": "Retrieve a payment token",
+      "method": "GET",
+      "path": "/v3/vault/payment-tokens/{payment_token_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payment Method Tokens / Vault Payment Source - Payment token",
+      "title": "Delete payment token",
+      "method": "DELETE",
+      "path": "/v3/vault/payment-tokens/{payment_token_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payment Method Tokens / Vault Payment Source - Payment token",
+      "title": "List all payment tokens for customer",
+      "method": "GET",
+      "path": "/v3/vault/payment-tokens",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payment Links and Buttons",
+      "title": "Creates a payment resource for a single-item purchase",
+      "method": "POST",
+      "path": "/v1/checkout/payment-resources",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payment Links and Buttons",
+      "title": "List payment resources",
+      "method": "GET",
+      "path": "/v1/checkout/payment-resources",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payment Links and Buttons",
+      "title": "Retrieve a payment resource",
+      "method": "GET",
+      "path": "/v1/checkout/payment-resources/{payment_resource_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payment Links and Buttons",
+      "title": "Replace a payment resource",
+      "method": "PUT",
+      "path": "/v1/checkout/payment-resources/{payment_resource_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "service": "paypal",
+      "category": "Payment Links and Buttons",
+      "title": "Delete a payment resource",
+      "method": "DELETE",
+      "path": "/v1/checkout/payment-resources/{payment_resource_id}",
+      "origin": "postman",
+      "provenance": "https://github.com/paypal/postman-collections/blob/f0f3f860c0281c978d8d9c1bccf97c56b88daa88/Collections/PayPal_Public_APIs.json"
+    }
+  ]
+}

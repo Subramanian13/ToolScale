@@ -1,0 +1,26 @@
+[
+  {
+    "split": "fresh",
+    "size": 5000,
+    "variant": "frozen",
+    "cases": 26,
+    "p50_ms": 206.57145895529538,
+    "p95_ms": 288.84404205018654,
+    "rediscovery_cases": 0,
+    "rediscovery_union_recall": null,
+    "rediscovery_p95_ms": null,
+    "mean_r3": 0.8654,
+    "mean_r6": 0.9038,
+    "mean_r10": 0.9231,
+    "mean_r20": 0.9423,
+    "mean_tokens3": 408.9231,
+    "mean_tokens6": 786.7692,
+    "mean_tokens10": 1287.1923,
+    "mean_tokens20": 2531.1154,
+    "mean_adaptive_recall": 0.9231,
+    "mean_candidate_recall": 1.0,
+    "mean_active_schema_tokens": 920.1154,
+    "mean_chain_at6": 0.8462,
+    "mean_selected": 7.0769
+  }
+]

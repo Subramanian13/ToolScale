@@ -1,0 +1,73 @@
+[
+  {
+    "size": 10,
+    "strategy": "B"
+  },
+  {
+    "size": 10,
+    "strategy": "C"
+  },
+  {
+    "size": 50,
+    "strategy": "B",
+    "shortlist_ranking": 5
+  },
+  {
+    "size": 50,
+    "strategy": "C",
+    "reranker_demoted_from_top6": 1
+  },
+  {
+    "size": 100,
+    "strategy": "B",
+    "shortlist_ranking": 8
+  },
+  {
+    "size": 100,
+    "strategy": "C",
+    "outside_rerank_pool": 1,
+    "reranker_demoted_from_top6": 2
+  },
+  {
+    "size": 500,
+    "strategy": "B",
+    "shortlist_ranking": 11,
+    "candidate_generation": 8
+  },
+  {
+    "size": 500,
+    "strategy": "C",
+    "reranker_demoted_from_top6": 4,
+    "shortlist_ranking": 1,
+    "outside_rerank_pool": 5,
+    "candidate_generation": 3
+  },
+  {
+    "size": 1000,
+    "strategy": "B",
+    "shortlist_ranking": 9,
+    "candidate_generation": 14
+  },
+  {
+    "size": 1000,
+    "strategy": "C",
+    "reranker_demoted_from_top6": 5,
+    "shortlist_ranking": 1,
+    "outside_rerank_pool": 3,
+    "candidate_generation": 5
+  },
+  {
+    "size": 5000,
+    "strategy": "B",
+    "shortlist_ranking": 8,
+    "candidate_generation": 20
+  },
+  {
+    "size": 5000,
+    "strategy": "C",
+    "reranker_demoted_from_top6": 4,
+    "shortlist_ranking": 1,
+    "candidate_generation": 9,
+    "outside_rerank_pool": 3
+  }
+]

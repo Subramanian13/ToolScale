@@ -1,0 +1,384 @@
+[
+  {
+    "demo": "draft_and_send",
+    "native_model": "gpt-5.4-mini-2026-03-17",
+    "run_id": "c91ffb4076634aa18fa31e0cfe31d9cb",
+    "passed": false,
+    "status": "partial",
+    "message": "A completed result requires verified evidence.",
+    "evidence": [
+      "270ed073e6ad4886a3a08f5d2f42a2bc",
+      "65a827682f7a46138959670f0a8572b8"
+    ],
+    "effect_confirmations": [
+      "Create draft invoice",
+      "Send invoice"
+    ],
+    "calls": [
+      "Create draft invoice",
+      "Send invoice"
+    ],
+    "meta_calls": [
+      "discover_tools"
+    ],
+    "schema_exposure": [
+      [],
+      [
+        "Create draft invoice",
+        "Send invoice",
+        "Create order",
+        "Create batch payout",
+        "Send invoice reminder",
+        "Resolve customer transactions"
+      ],
+      [
+        "Create draft invoice",
+        "Send invoice",
+        "Create order",
+        "Create batch payout",
+        "Send invoice reminder",
+        "Resolve customer transactions"
+      ],
+      [
+        "Create draft invoice",
+        "Send invoice",
+        "Create order",
+        "Create batch payout",
+        "Send invoice reminder",
+        "Resolve customer transactions"
+      ]
+    ],
+    "reconciled": false,
+    "elapsed_ms": 7639.1,
+    "input_tokens": 5224,
+    "cached_input_tokens": 2688,
+    "output_tokens": 337,
+    "priced_usage_usd": 0.00362
+  },
+  {
+    "demo": "send",
+    "native_model": "gpt-5.4-mini-2026-03-17",
+    "run_id": "ccfb3755f6824dddaaf621bed9f09766",
+    "passed": true,
+    "status": "completed",
+    "message": "Invoice INV-DEMO has been sent successfully.",
+    "evidence": [
+      "e29066578b6845369c8d77294f164537",
+      "4f3886aed40f441f9ba469982d243fa0"
+    ],
+    "effect_confirmations": [
+      "Send invoice"
+    ],
+    "calls": [
+      "Show invoice details",
+      "Send invoice"
+    ],
+    "meta_calls": [
+      "discover_tools"
+    ],
+    "schema_exposure": [
+      [],
+      [
+        "Send invoice",
+        "Send invoice reminder",
+        "Show invoice details",
+        "Show dispute details",
+        "Cancel sent invoice",
+        "Create order"
+      ],
+      [
+        "Send invoice",
+        "Send invoice reminder",
+        "Show invoice details",
+        "Show dispute details",
+        "Cancel sent invoice",
+        "Create order"
+      ],
+      [
+        "Send invoice",
+        "Send invoice reminder",
+        "Show invoice details",
+        "Show dispute details",
+        "Cancel sent invoice",
+        "Create order"
+      ]
+    ],
+    "reconciled": false,
+    "elapsed_ms": 6718.04,
+    "input_tokens": 4250,
+    "cached_input_tokens": 1024,
+    "output_tokens": 228,
+    "priced_usage_usd": 0.003522
+  },
+  {
+    "demo": "directory_dispute",
+    "native_model": "gpt-5.4-mini-2026-03-17",
+    "run_id": "5b61c5f30cff4328877f3052056f40ad",
+    "passed": false,
+    "status": "completed",
+    "message": "I checked the transaction mapped to user_123 (TX-1) for open disputes and found none.",
+    "evidence": [
+      "ec60dc798e484212a5f3b9fecb6ffdb9",
+      "680c429d1abf40bf99437ee71c8e3b19"
+    ],
+    "effect_confirmations": [],
+    "calls": [
+      "Resolve customer transactions",
+      "List disputes"
+    ],
+    "meta_calls": [
+      "search_system",
+      "discover_tools"
+    ],
+    "schema_exposure": [
+      [],
+      [],
+      [
+        "List disputes",
+        "Show dispute details",
+        "Resolve customer transactions",
+        "List all balances",
+        "Show captured payment details",
+        "List transactions"
+      ],
+      [
+        "List disputes",
+        "Show dispute details",
+        "Resolve customer transactions",
+        "List all balances",
+        "Show captured payment details",
+        "List transactions"
+      ],
+      [
+        "List disputes",
+        "Show dispute details",
+        "Resolve customer transactions",
+        "List all balances",
+        "Show captured payment details",
+        "List transactions"
+      ]
+    ],
+    "reconciled": false,
+    "elapsed_ms": 8365.28,
+    "input_tokens": 5327,
+    "cached_input_tokens": 2432,
+    "output_tokens": 374,
+    "priced_usage_usd": 0.004037
+  },
+  {
+    "demo": "sales",
+    "native_model": "gpt-5.4-mini-2026-03-17",
+    "run_id": "d62fa209221747548a3cd7e5c5b67137",
+    "passed": false,
+    "status": "failed",
+    "message": "A completed result requires verified evidence.",
+    "evidence": [
+      "https://developer.paypal.com/api/transaction-search/v1/search-get",
+      "https://developer.paypal.com/api/rest/reference/idempotency/",
+      "https://developer.paypal.com/api/customer-disputes/v1/disputes-list/",
+      "https://developer.paypal.com/invoicing/reference/",
+      "https://developer.paypal.com/api/rest/reference/idempotency/",
+      "https://developer.paypal.com/api/transaction-search/v1/search-get",
+      "https://developer.paypal.com/api/customer-disputes/v1/disputes-list/",
+      "https://developer.paypal.com/invoicing/reference/",
+      "0ceed62b509c49e194bee5cbefc645d0"
+    ],
+    "effect_confirmations": [],
+    "calls": [
+      "List transactions"
+    ],
+    "meta_calls": [
+      "discover_tools",
+      "search_knowledge",
+      "search_knowledge"
+    ],
+    "schema_exposure": [
+      [],
+      [
+        "List transactions",
+        "List all balances",
+        "Refund captured payment",
+        "Show invoice details",
+        "List disputes",
+        "Show payout batch details"
+      ],
+      [
+        "List transactions",
+        "List all balances",
+        "Refund captured payment",
+        "Show invoice details",
+        "List disputes",
+        "Show payout batch details"
+      ],
+      [
+        "List transactions",
+        "List all balances",
+        "Refund captured payment",
+        "Show invoice details",
+        "List disputes",
+        "Show payout batch details"
+      ],
+      [
+        "List transactions",
+        "List all balances",
+        "Refund captured payment",
+        "Show invoice details",
+        "List disputes",
+        "Show payout batch details"
+      ]
+    ],
+    "reconciled": false,
+    "elapsed_ms": 10331.6,
+    "input_tokens": 7698,
+    "cached_input_tokens": 4224,
+    "output_tokens": 586,
+    "priced_usage_usd": 0.005559
+  },
+  {
+    "demo": "docs",
+    "native_model": "gpt-5.4-mini-2026-03-17",
+    "run_id": "1e0970ae0fa14078bdcf9ad2afd50adf",
+    "passed": false,
+    "status": "failed",
+    "message": "A completed result requires verified evidence.",
+    "evidence": [
+      "https://developer.paypal.com/invoicing/reference/",
+      "https://developer.paypal.com/api/transaction-search/v1/search-get",
+      "https://developer.paypal.com/api/rest/reference/idempotency/",
+      "https://developer.paypal.com/api/customer-disputes/v1/disputes-list/"
+    ],
+    "effect_confirmations": [],
+    "calls": [],
+    "meta_calls": [
+      "search_knowledge"
+    ],
+    "schema_exposure": [
+      [],
+      []
+    ],
+    "reconciled": false,
+    "elapsed_ms": 3836.64,
+    "input_tokens": 1220,
+    "cached_input_tokens": 0,
+    "output_tokens": 154,
+    "priced_usage_usd": 0.001608
+  },
+  {
+    "demo": "balance",
+    "native_model": "gpt-5.4-mini-2026-03-17",
+    "run_id": "19798411d0784f518ee6acabf8eda60e",
+    "passed": true,
+    "status": "completed",
+    "message": "Your PayPal balance is 500.00 USD available.",
+    "evidence": [
+      "02995ecc130640e4ac1f76b748bf8b41"
+    ],
+    "effect_confirmations": [],
+    "calls": [
+      "List all balances"
+    ],
+    "meta_calls": [
+      "discover_tools"
+    ],
+    "schema_exposure": [
+      [],
+      [
+        "List all balances",
+        "Show payout batch details",
+        "Refund captured payment",
+        "Show invoice details",
+        "Capture payment for order",
+        "Show captured payment details"
+      ],
+      [
+        "List all balances",
+        "Show payout batch details",
+        "Refund captured payment",
+        "Show invoice details",
+        "Capture payment for order",
+        "Show captured payment details"
+      ]
+    ],
+    "reconciled": false,
+    "elapsed_ms": 4994.39,
+    "input_tokens": 2811,
+    "cached_input_tokens": 0,
+    "output_tokens": 141,
+    "priced_usage_usd": 0.002743
+  },
+  {
+    "demo": "system",
+    "native_model": "gpt-5.4-mini-2026-03-17",
+    "run_id": "ba83a391e40f4f038af0a1bb14126552",
+    "passed": true,
+    "status": "completed",
+    "message": "I found the following invoicing tools in the system capability catalogue:\n\n- Send invoice\n- Cancel sent invoice\n- Create draft invoice\n- Send invoice reminder\n- List invoices\n- Show invoice details\n\nAll of these are under the PayPal service, in the category \"Invoices / Invoices.\"",
+    "evidence": [
+      "system:4488831635ad4aa3be64684d3afee822"
+    ],
+    "effect_confirmations": [],
+    "calls": [],
+    "meta_calls": [
+      "search_system",
+      "search_system",
+      "search_system"
+    ],
+    "schema_exposure": [
+      [],
+      [],
+      [],
+      []
+    ],
+    "reconciled": false,
+    "elapsed_ms": 6305.65,
+    "input_tokens": 2568,
+    "cached_input_tokens": 0,
+    "output_tokens": 264,
+    "priced_usage_usd": 0.003114
+  },
+  {
+    "demo": "recovery",
+    "native_model": "gpt-5.4-mini-2026-03-17",
+    "run_id": "d6f2ab5686c94dbdb1c484879b1a55a4",
+    "passed": true,
+    "status": "completed",
+    "message": "Invoice INV-DEMO was sent successfully. Its state is SENT.",
+    "evidence": [
+      "aefb38c6d6a8427394a35df87a9f904d"
+    ],
+    "effect_confirmations": [
+      "Send invoice"
+    ],
+    "calls": [
+      "Send invoice"
+    ],
+    "meta_calls": [
+      "discover_tools"
+    ],
+    "schema_exposure": [
+      [],
+      [
+        "Send invoice",
+        "Send invoice reminder",
+        "Show invoice details",
+        "Create order",
+        "Create draft invoice",
+        "Create batch payout"
+      ],
+      [
+        "Send invoice",
+        "Send invoice reminder",
+        "Show invoice details",
+        "Create order",
+        "Create draft invoice",
+        "Create batch payout"
+      ]
+    ],
+    "reconciled": true,
+    "elapsed_ms": 5343.37,
+    "input_tokens": 3415,
+    "cached_input_tokens": 1280,
+    "output_tokens": 228,
+    "priced_usage_usd": 0.002723
+  }
+]

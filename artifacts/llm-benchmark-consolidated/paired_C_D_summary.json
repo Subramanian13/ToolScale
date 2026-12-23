@@ -1,0 +1,99 @@
+[
+  {
+    "size": 10,
+    "pairs": 75,
+    "C_only": 14,
+    "D_only": 2,
+    "both_succeed": 52,
+    "both_fail": 7,
+    "C_win_reasons": {
+      "schema exposed but expected action sequence absent": 1,
+      "expected schema never exposed": 2,
+      "arguments failed oracle": 3,
+      "wrong terminal outcome after expected action": 8
+    },
+    "C_discovery_calls": 1,
+    "D_discovery_calls": 0.88
+  },
+  {
+    "size": 50,
+    "pairs": 75,
+    "C_only": 12,
+    "D_only": 8,
+    "both_succeed": 49,
+    "both_fail": 6,
+    "C_win_reasons": {
+      "expected schema never exposed": 3,
+      "arguments failed oracle": 3,
+      "wrong terminal outcome after expected action": 6
+    },
+    "C_discovery_calls": 1,
+    "D_discovery_calls": 0.8
+  },
+  {
+    "size": 100,
+    "pairs": 75,
+    "C_only": 14,
+    "D_only": 5,
+    "both_succeed": 52,
+    "both_fail": 4,
+    "C_win_reasons": {
+      "final content or side effects failed oracle": 2,
+      "expected schema never exposed": 2,
+      "schema exposed but expected action sequence absent": 3,
+      "arguments failed oracle": 1,
+      "wrong terminal outcome after expected action": 6
+    },
+    "C_discovery_calls": 1,
+    "D_discovery_calls": 0.84
+  },
+  {
+    "size": 500,
+    "pairs": 75,
+    "C_only": 13,
+    "D_only": 5,
+    "both_succeed": 51,
+    "both_fail": 6,
+    "C_win_reasons": {
+      "schema exposed but expected action sequence absent": 2,
+      "final content or side effects failed oracle": 2,
+      "expected schema never exposed": 1,
+      "arguments failed oracle": 2,
+      "wrong terminal outcome after expected action": 6
+    },
+    "C_discovery_calls": 1,
+    "D_discovery_calls": 0.8933333333333333
+  },
+  {
+    "size": 1000,
+    "pairs": 75,
+    "C_only": 11,
+    "D_only": 4,
+    "both_succeed": 53,
+    "both_fail": 7,
+    "C_win_reasons": {
+      "expected schema never exposed": 2,
+      "schema exposed but expected action sequence absent": 1,
+      "arguments failed oracle": 1,
+      "wrong terminal outcome after expected action": 7
+    },
+    "C_discovery_calls": 1,
+    "D_discovery_calls": 0.88
+  },
+  {
+    "size": 5000,
+    "pairs": 75,
+    "C_only": 14,
+    "D_only": 5,
+    "both_succeed": 46,
+    "both_fail": 10,
+    "C_win_reasons": {
+      "expected schema never exposed": 2,
+      "schema exposed but expected action sequence absent": 2,
+      "arguments failed oracle": 3,
+      "wrong terminal outcome after expected action": 7
+    },
+    "C_discovery_calls": 1,
+    "D_discovery_calls": 0.88
+  }
+]

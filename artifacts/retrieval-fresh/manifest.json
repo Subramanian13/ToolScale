@@ -1,0 +1,16 @@
+{
+  "split": "fresh",
+  "case_digest": "49f65ad7ac7af0d389eeaeb15735b1bdb8e6ee3ca499f0c57941bcf582b00d2d",
+  "frozen_profile": {
+    "enriched": true,
+    "reformulate": true,
+    "decompose": true,
+    "metadata": true,
+    "candidates": 60,
+    "rerank": 20,
+    "rerank_weight": 0.06,
+    "adaptive": true
+  },
+  "tokenizer": "o200k_base",
+  "token_scope": "serialized API definitions, excluding meta-tools and provider framing"
+}

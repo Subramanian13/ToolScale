@@ -1,0 +1,5 @@
+cases_scored,ineligible,mean_api_ms,mean_cost_usd_estimate,mean_input_tokens,mean_llm_ms,mean_output_tokens,mean_retrieval_ms,model_errors,p50_ms,p95_ms,parameter_accuracy,recall_at_k,recovery_rate,retrieval_cases,retrieval_p50_ms,retrieval_p95_ms,size,status,strategy,task_success_rate,tool_sequence_accuracy,unauthorized_execution_rate
+2,0,2.45,0.001414875,3026.5,3147.715,98,0,0,2683.6430840194225,4018.672541016713,1.0,,,0,,,10,measured,A,1,1,
+2,0,1.9,0.0022424999999999997,2297,2265.24,115.5,30.485,0,2416.6130410158075,2592.0723749441095,1.0,,,0,,,10,measured,B,0.5,1,
+2,0,2.955,0.002229375,2306.5,2803.1049999999996,111,64.495,0,2489.2552500241436,3706.039042037446,0.5,,,0,,,10,measured,C,0.5,0.5,
+2,0,0,0.00435,3631,6591.545,361.5,0.42,0,6990.4132499941625,7045.581665995996,0.0,,,0,,,10,measured,D,0,0,

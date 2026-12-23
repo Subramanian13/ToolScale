@@ -1,0 +1,350 @@
+[
+  {
+    "demo": "draft_and_send",
+    "native_model": "gpt-5.4-mini-2026-03-17",
+    "run_id": "deb85d0b815f49beab7d48173b0d58db",
+    "passed": true,
+    "status": "completed",
+    "message": "Done \u2014 I created and sent the USD 50 consulting invoice to buyer@example.test.",
+    "evidence": [
+      "8c577006612346b7b9063926a48596bd",
+      "10fee2edd7794e57ac66ca63b99bafde"
+    ],
+    "effect_confirmations": [
+      "Create draft invoice",
+      "Send invoice"
+    ],
+    "calls": [
+      "Create draft invoice",
+      "Send invoice"
+    ],
+    "meta_calls": [
+      "discover_tools"
+    ],
+    "schema_exposure": [
+      [],
+      [
+        "Create draft invoice",
+        "Send invoice",
+        "Create order",
+        "Create batch payout",
+        "Resolve customer transactions",
+        "Send invoice reminder"
+      ],
+      [
+        "Create draft invoice",
+        "Send invoice",
+        "Create order",
+        "Create batch payout",
+        "Resolve customer transactions",
+        "Send invoice reminder"
+      ],
+      [
+        "Create draft invoice",
+        "Send invoice",
+        "Create order",
+        "Create batch payout",
+        "Resolve customer transactions",
+        "Send invoice reminder"
+      ]
+    ],
+    "reconciled": false,
+    "elapsed_ms": 8322.74,
+    "input_tokens": 5318,
+    "cached_input_tokens": 1280,
+    "output_tokens": 339,
+    "priced_usage_usd": 0.00465
+  },
+  {
+    "demo": "send",
+    "native_model": "gpt-5.4-mini-2026-03-17",
+    "run_id": "df575b1034f84c11b248e354cbcf621a",
+    "passed": true,
+    "status": "completed",
+    "message": "Invoice INV-DEMO has been sent to the recipient.",
+    "evidence": [
+      "a3edba55c0f54d97bbf4c6291d1bc768"
+    ],
+    "effect_confirmations": [
+      "Send invoice"
+    ],
+    "calls": [
+      "Send invoice"
+    ],
+    "meta_calls": [
+      "discover_tools"
+    ],
+    "schema_exposure": [
+      [],
+      [
+        "Send invoice",
+        "Send invoice reminder",
+        "Show invoice details",
+        "Show dispute details",
+        "Create order",
+        "Resolve customer transactions"
+      ],
+      [
+        "Send invoice",
+        "Send invoice reminder",
+        "Show invoice details",
+        "Show dispute details",
+        "Create order",
+        "Resolve customer transactions"
+      ]
+    ],
+    "reconciled": false,
+    "elapsed_ms": 6775.58,
+    "input_tokens": 2910,
+    "cached_input_tokens": 1024,
+    "output_tokens": 225,
+    "priced_usage_usd": 0.002504
+  },
+  {
+    "demo": "directory_dispute",
+    "native_model": "gpt-5.4-mini-2026-03-17",
+    "run_id": "87da67868056440d94b65fcdbed02094",
+    "passed": true,
+    "status": "completed",
+    "message": "Yes \u2014 there is an open dispute linked to user_123\u2019s transaction TX-1. The dispute ID is PP-D-DEMO and its current state is REQUIRED_ACTION (waiting for seller response).",
+    "evidence": [
+      "b2db7ae5d2ac4cb1bcfa1534cf75619c",
+      "7cfe956a755846549ad72cf351cf484a"
+    ],
+    "effect_confirmations": [],
+    "calls": [
+      "Resolve customer transactions",
+      "List disputes"
+    ],
+    "meta_calls": [
+      "search_system",
+      "discover_tools"
+    ],
+    "schema_exposure": [
+      [],
+      [],
+      [
+        "List disputes",
+        "Show dispute details",
+        "Resolve customer transactions",
+        "List transactions",
+        "Show invoice details",
+        "List all balances"
+      ],
+      [
+        "List disputes",
+        "Show dispute details",
+        "Resolve customer transactions",
+        "List transactions",
+        "Show invoice details",
+        "List all balances"
+      ],
+      [
+        "List disputes",
+        "Show dispute details",
+        "Resolve customer transactions",
+        "List transactions",
+        "Show invoice details",
+        "List all balances"
+      ]
+    ],
+    "reconciled": false,
+    "elapsed_ms": 8587.59,
+    "input_tokens": 5733,
+    "cached_input_tokens": 1280,
+    "output_tokens": 361,
+    "priced_usage_usd": 0.00506
+  },
+  {
+    "demo": "sales",
+    "native_model": "gpt-5.4-mini-2026-03-17",
+    "run_id": "27542636c4f44585a55cb42989541a81",
+    "passed": true,
+    "status": "completed",
+    "message": "Gross completed sales for November 2026 UTC, by currency:\n- USD: 75.00\n- EUR: 20.00\n\nI checked all pages for the requested period; the result was returned in a single page.\n\nNote: this uses the sales definition from the transaction report: completed T0006 payments before refunds and fees.",
+    "evidence": [
+      "636fa954b3c541f3bfe7bbddca372571"
+    ],
+    "effect_confirmations": [],
+    "calls": [
+      "List transactions"
+    ],
+    "meta_calls": [
+      "discover_tools",
+      "search_knowledge"
+    ],
+    "schema_exposure": [
+      [],
+      [
+        "List transactions",
+        "List all balances",
+        "Refund captured payment",
+        "Show invoice details",
+        "List disputes",
+        "Show dispute details"
+      ],
+      [
+        "List transactions",
+        "List all balances",
+        "Refund captured payment",
+        "Show invoice details",
+        "List disputes",
+        "Show dispute details"
+      ],
+      [
+        "List transactions",
+        "List all balances",
+        "Refund captured payment",
+        "Show invoice details",
+        "List disputes",
+        "Show dispute details"
+      ]
+    ],
+    "reconciled": false,
+    "elapsed_ms": 11577.22,
+    "input_tokens": 5893,
+    "cached_input_tokens": 1280,
+    "output_tokens": 625,
+    "priced_usage_usd": 0.006368
+  },
+  {
+    "demo": "docs",
+    "native_model": "gpt-5.4-mini-2026-03-17",
+    "run_id": "c448a7f68f584cb9bfca1768d78e76c8",
+    "passed": true,
+    "status": "completed",
+    "message": "A customer is notified only when a draft invoice is sent. Creating a draft invoice does not notify the customer; the customer is notified when you use the send invoice operation for that invoice ID.",
+    "evidence": [
+      "https://developer.paypal.com/invoicing/reference/"
+    ],
+    "effect_confirmations": [],
+    "calls": [],
+    "meta_calls": [
+      "search_knowledge"
+    ],
+    "schema_exposure": [
+      [],
+      []
+    ],
+    "reconciled": false,
+    "elapsed_ms": 4655.46,
+    "input_tokens": 1228,
+    "cached_input_tokens": 0,
+    "output_tokens": 132,
+    "priced_usage_usd": 0.001515
+  },
+  {
+    "demo": "balance",
+    "native_model": "gpt-5.4-mini-2026-03-17",
+    "run_id": "2c55c8a29746411394a587bff48ff191",
+    "passed": true,
+    "status": "completed",
+    "message": "Your PayPal balance is 500.00 USD available.",
+    "evidence": [
+      "177b6e54e3b146caad9fb170197e0b78"
+    ],
+    "effect_confirmations": [],
+    "calls": [
+      "List all balances"
+    ],
+    "meta_calls": [
+      "discover_tools"
+    ],
+    "schema_exposure": [
+      [],
+      [
+        "List all balances",
+        "Capture payment for order",
+        "Show captured payment details",
+        "Refund captured payment",
+        "Create batch payout",
+        "Send invoice reminder"
+      ],
+      [
+        "List all balances",
+        "Capture payment for order",
+        "Show captured payment details",
+        "Refund captured payment",
+        "Create batch payout",
+        "Send invoice reminder"
+      ]
+    ],
+    "reconciled": false,
+    "elapsed_ms": 5622.9,
+    "input_tokens": 3024,
+    "cached_input_tokens": 0,
+    "output_tokens": 152,
+    "priced_usage_usd": 0.002952
+  },
+  {
+    "demo": "system",
+    "native_model": "gpt-5.4-mini-2026-03-17",
+    "run_id": "69401faf944743838841d7f82ace4d56",
+    "passed": true,
+    "status": "completed",
+    "message": "The system capability catalogue includes these invoicing tools:\n- Cancel sent invoice (PayPal)\n- Create draft invoice (PayPal)\n- List invoices (PayPal)\n- Send invoice (PayPal)\n- Send invoice reminder (PayPal)\n- Show invoice details (PayPal)",
+    "evidence": [
+      "system:6df20b4a6daa47119351b87692ceec16"
+    ],
+    "effect_confirmations": [],
+    "calls": [],
+    "meta_calls": [
+      "search_system"
+    ],
+    "schema_exposure": [
+      [],
+      []
+    ],
+    "reconciled": false,
+    "elapsed_ms": 3932.93,
+    "input_tokens": 1183,
+    "cached_input_tokens": 0,
+    "output_tokens": 164,
+    "priced_usage_usd": 0.001625
+  },
+  {
+    "demo": "recovery",
+    "native_model": "gpt-5.4-mini-2026-03-17",
+    "run_id": "1c9aa55cd53d4106a833c277c992b036",
+    "passed": true,
+    "status": "completed",
+    "message": "Invoice INV-DEMO was sent successfully. Current state: SENT.",
+    "evidence": [
+      "1e5d1c3a99394c688e71e978e38e4c46"
+    ],
+    "effect_confirmations": [
+      "Send invoice"
+    ],
+    "calls": [
+      "Send invoice"
+    ],
+    "meta_calls": [
+      "discover_tools"
+    ],
+    "schema_exposure": [
+      [],
+      [
+        "Send invoice",
+        "Send invoice reminder",
+        "Show invoice details",
+        "Create draft invoice",
+        "Show order details",
+        "Create batch payout"
+      ],
+      [
+        "Send invoice",
+        "Send invoice reminder",
+        "Show invoice details",
+        "Create draft invoice",
+        "Show order details",
+        "Create batch payout"
+      ]
+    ],
+    "reconciled": true,
+    "elapsed_ms": 6424.29,
+    "input_tokens": 3286,
+    "cached_input_tokens": 1152,
+    "output_tokens": 198,
+    "priced_usage_usd": 0.002578
+  }
+]
